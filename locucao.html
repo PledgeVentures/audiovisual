@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estúdio de Locução Digital — Felipe Audiovisual</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #09090b; color: #f4f4f5; }
+    .gold-gradient { background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #d97706 100%); }
+    .glass { background: rgba(24, 24, 27, 0.78); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .voice-card.active { border-color: #f59e0b; background: rgba(245, 158, 11, 0.12); box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35); }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #18181b; }
+    ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- ===================================================================== -->
+  <!-- CONFIGURAÇÃO ÚNICA: COLE ABAIXO A URL DO BOTÃO "VISIT" DA CLOUDFLARE  -->
+  <!-- ===================================================================== -->
+  <script>
+    const CONFIG = {
+      WORKER_URL: "https://red-glitter-8fb4.felipezbx2024.workers.dev/",
+      TTS_MODEL: "gemini-2.5-flash-preview-tts",
+      ANALYSIS_MODEL: "gemini-2.5-flash",
+      AVATAR_PATH: "./avatar.jpg"
+    };
+  </script>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <div class="flex items-center gap-3.5">
+        <div class="relative h-12 w-12 shrink-0 rounded-full p-[2px] gold-gradient shadow-lg shadow-amber-500/20">
+          <img
+            id="avatarImg"
+            src="./avatar.jpg"
+            alt="Felipe Audiovisual"
+            class="h-full w-full rounded-full object-cover bg-zinc-900"
+            onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='flex';"
+          />
+          <div
+            id="avatarFallback"
+            style="display:none;"
+            class="h-full w-full items-center justify-center rounded-full bg-zinc-900 text-sm font-extrabold tracking-tight text-amber-400"
+          >
+            FA
+          </div>
+          <span class="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-zinc-950 bg-emerald-500"></span>
+        </div>
+        <div>
+          <h1 class="text-base font-bold tracking-tight text-white sm:text-lg">
+            Estúdio de Locução Digital <span class="text-amber-400">Felipe Audiovisual</span>
+          </h1>
+          <p class="text-xs text-zinc-400">Síntese Neural Gemini • Vozes Customizadas na Nuvem</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span id="cloudStatus" class="hidden items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-900 px-3 py-1 text-xs font-medium text-zinc-300 sm:inline-flex">
+          <span id="cloudDot" class="h-2 w-2 rounded-full bg-zinc-500"></span>
+          <span id="cloudText">Conectando...</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Alerta caso WORKER_URL ainda não tenha sido substituída -->
+  <div id="setupBanner" class="hidden border-b border-amber-500/30 bg-amber-500/10 px-4 py-3 text-center text-xs text-amber-200">
+    <strong>Falta 1 passo:</strong> substitua <code class="rounded bg-zinc-900 px-1.5 py-0.5 text-amber-400">SEU-SUBDOMINIO</code> na linha <code class="rounded bg-zinc-900 px-1.5 py-0.5">WORKER_URL</code> pela URL do botão <strong>Visit ↗</strong> do seu Cloudflare Worker.
+  </div>
+
+  <!-- Main -->
+  <main class="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+    <!-- Tabs -->
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+      <div class="inline-flex rounded-xl border border-zinc-800 bg-zinc-900/80 p-1">
+        <button id="tabStudio" onclick="switchTab('studio')" class="rounded-lg bg-amber-500 px-4 py-2 text-xs font-bold text-zinc-950 transition sm:text-sm">
+          🎙️ Estúdio de Locução
+        </button>
+        <button id="tabCustom" onclick="switchTab('custom')" class="rounded-lg px-4 py-2 text-xs font-semibold text-zinc-400 transition hover:text-white sm:text-sm">
+          ✨ Vozes Customizadas (<span id="customCount">0</span>)
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="exportVoices()" class="rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-300 hover:border-zinc-700 hover:text-white">
+          ⬇️ Backup JSON
+        </button>
+        <label class="cursor-pointer rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-300 hover:border-zinc-700 hover:text-white">
+          ⬆️ Importar JSON
+          <input type="file" accept=".json" class="hidden" onchange="importVoices(event)" />
+        </label>
+      </div>
+    </div>
+
+    <!-- Mensagens de status / erro -->
+    <div id="toast" class="mb-5 hidden rounded-xl border px-4 py-3 text-sm font-medium"></div>
+
+    <!-- ==================== ABA 1: ESTÚDIO ==================== -->
+    <section id="panelStudio" class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+
+      <!-- Coluna Esquerda: Roteiro e Direção -->
+      <div class="space-y-5 lg:col-span-7">
+        <div class="glass rounded-2xl p-5">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <label for="scriptInput" class="text-sm font-bold text-white">Roteiro da Locução</label>
+            <div class="flex items-center gap-2">
+              <select id="langSelect" class="rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-xs text-zinc-200 focus:border-amber-500 focus:outline-none">
+                <option value="Português do Brasil (PT-BR)">🇧🇷 Português (BR)</option>
+                <option value="English (US)">🇺🇸 English (US)</option>
+                <option value="English (UK)">🇬🇧 English (UK)</option>
+                <option value="Español (Neutro)">🇪🇸 Español</option>
+              </select>
+              <span id="charCount" class="text-xs text-zinc-400">0 caracteres</span>
+            </div>
+          </div>
+
+          <textarea
+            id="scriptInput"
+            rows="6"
+            class="w-full rounded-xl border border-zinc-800 bg-zinc-950/90 p-3.5 text-sm leading-relaxed text-zinc-100 placeholder-zinc-500 focus:border-amber-500 focus:outline-none"
+            placeholder="Cole ou escreva o texto da locução aqui..."
+          >Quando o assunto é celebrar um marco inesquecível, a palavra-chave é versatilidade. A Limelight São Paulo une a tecnologia e a energia de uma casa moderna com o requinte que uma noite clássica exige. Seja nos 15 anos dos sonhos ou em um Bar Mitzvah memorável, cada detalhe da estrutura, da pista e da iluminação se transforma para receber a sua família. Do primeiro olhar até o último minuto de pista cheia. Limelight São Paulo.</textarea>
+
+          <!-- Direção de voz -->
+          <div class="mt-4">
+            <div class="mb-2 flex items-center justify-between">
+              <label for="styleInput" class="text-xs font-bold uppercase tracking-wider text-zinc-400">Direção Vocal / Estilo</label>
+              <span class="text-[11px] text-zinc-500">Presets rápidos abaixo</span>
+            </div>
+            <div class="mb-2.5 flex flex-wrap gap-1.5">
+              <button type="button" onclick="applyPreset('luxo')" class="rounded-full border border-zinc-800 bg-zinc-900 px-2.5 py-1 text-[11px] text-zinc-300 hover:border-amber-500/60 hover:text-amber-300">🥂 Eventos / Luxo</button>
+              <button type="button" onclick="applyPreset('varejo')" class="rounded-full border border-zinc-800 bg-zinc-900 px-2.5 py-1 text-[11px] text-zinc-300 hover:border-amber-500/60 hover:text-amber-300">🔥 Varejo / Impacto</button>
+              <button type="button" onclick="applyPreset('corporativo')" class="rounded-full border border-zinc-800 bg-zinc-900 px-2.5 py-1 text-[11px] text-zinc-300 hover:border-amber-500/60 hover:text-amber-300">💼 Corporativo / Pledge</button>
+              <button type="button" onclick="applyPreset('festival')" class="rounded-full border border-zinc-800 bg-zinc-900 px-2.5 py-1 text-[11px] text-zinc-300 hover:border-amber-500/60 hover:text-amber-300">⚡ Festival / Zoom Boxx</button>
+              <button type="button" onclick="applyPreset('documental')" class="rounded-full border border-zinc-800 bg-zinc-900 px-2.5 py-1 text-[11px] text-zinc-300 hover:border-amber-500/60 hover:text-amber-300">🎬 Documental / Intimista</button>
+            </div>
+            <textarea
+              id="styleInput"
+              rows="3"
+              class="w-full rounded-xl border border-zinc-800 bg-zinc-950/90 p-3 text-xs leading-relaxed text-zinc-200 placeholder-zinc-500 focus:border-amber-500 focus:outline-none"
+              placeholder="Descreva emoção, ritmo, ênfases e intenção..."
+            >Fale com tom acolhedor, sofisticado e seguro, como uma locução publicitária de alto padrão para eventos. Ritmo fluido e envolvente, sem pressa, com leve ênfase emocional em "15 anos dos sonhos" e "Bar Mitzvah memorável", encerrando com firmeza elegante em "Limelight São Paulo".</textarea>
+          </div>
+
+          <!-- Botão Gerar -->
+          <div class="mt-5 flex flex-wrap items-center gap-3">
+            <button
+              id="generateBtn"
+              onclick="generateSpeech()"
+              class="gold-gradient flex flex-1 items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-extrabold text-zinc-950 shadow-lg shadow-amber-500/20 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <span id="genSpinner" class="hidden h-4 w-4 animate-spin rounded-full border-2 border-zinc-950 border-t-transparent"></span>
+              <span id="genLabel">🎙️ Gerar Locução em Alta Qualidade</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Player de Resultado -->
+        <div id="resultCard" class="glass hidden rounded-2xl p-5">
+          <div class="mb-3 flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-white">Áudio Gerado</h3>
+              <p id="resultMeta" class="text-xs text-zinc-400">WAV 24kHz • 16-bit PCM</p>
+            </div>
+            <a
+              id="downloadLink"
+              download="locucao-felipe-audiovisual.wav"
+              class="rounded-xl border border-amber-500/40 bg-amber-500/15 px-4 py-2 text-xs font-bold text-amber-300 transition hover:bg-amber-500 hover:text-zinc-950"
+            >
+              ⬇️ Baixar WAV
+            </a>
+          </div>
+          <audio id="audioPlayer" controls class="w-full"></audio>
+        </div>
+      </div>
+
+      <!-- Coluna Direita: Seleção de Vozes -->
+      <div class="lg:col-span-5">
+        <div class="glass rounded-2xl p-5">
+          <div class="mb-3 flex items-center justify-between">
+            <h2 class="text-sm font-bold text-white">Catálogo de Vozes</h2>
+            <div class="flex gap-1 text-[11px]">
+              <button onclick="filterVoices('all')" id="flt-all" class="rounded-md bg-zinc-800 px-2 py-1 font-semibold text-white">Todas</button>
+              <button onclick="filterVoices('F')" id="flt-F" class="rounded-md px-2 py-1 text-zinc-400 hover:text-white">Mulher</button>
+              <button onclick="filterVoices('M')" id="flt-M" class="rounded-md px-2 py-1 text-zinc-400 hover:text-white">Homem</button>
+              <button onclick="filterVoices('C')" id="flt-C" class="rounded-md px-2 py-1 text-amber-400 hover:text-amber-300">Custom</button>
+            </div>
+          </div>
+
+          <div id="voiceGrid" class="grid max-h-[540px] grid-cols-1 gap-2.5 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 2: VOZES CUSTOMIZADAS ==================== -->
+    <section id="panelCustom" class="hidden grid-cols-1 gap-6 lg:grid-cols-12">
+      <!-- Criador / Extrator -->
+      <div class="glass rounded-2xl p-5 lg:col-span-6">
+        <h2 class="text-base font-bold text-white">Extrair & Salvar Voz Customizada</h2>
+        <p class="mt-1 text-xs text-zinc-400">
+          Suba um áudio de referência (ou grave pelo microfone). A IA analisa timbre, ritmo e personalidade, mapeia para o melhor modelo neural e salva permanentemente na nuvem para qualquer pessoa da sua equipe usar.
+        </p>
+
+        <!-- Upload ou Gravação -->
+        <div class="mt-4 rounded-xl border border-dashed border-zinc-700 bg-zinc-950/60 p-4">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <label class="cursor-pointer rounded-lg bg-zinc-800 px-3.5 py-2 text-xs font-semibold text-white hover:bg-zinc-700">
+              📁 Subir Áudio (MP3/WAV/M4A)
+              <input id="refAudioInput" type="file" accept="audio/*" class="hidden" onchange="handleAudioFile(event)" />
+            </label>
+            <button id="recBtn" type="button" onclick="toggleRecording()" class="rounded-lg border border-rose-500/40 bg-rose-500/15 px-3.5 py-2 text-xs font-semibold text-rose-300 hover:bg-rose-500/25">
+              🔴 Gravar Microfone
+            </button>
+          </div>
+          <p id="refFileName" class="mt-2.5 text-xs text-zinc-400">Nenhum áudio selecionado (opcional — você também pode preencher manualmente abaixo).</p>
+          <button
+            id="analyzeBtn"
+            type="button"
+            onclick="analyzeReferenceAudio()"
+            class="mt-3 hidden w-full rounded-lg border border-amber-500/40 bg-amber-500/15 py-2 text-xs font-bold text-amber-300 hover:bg-amber-500 hover:text-zinc-950"
+          >
+            ✨ Analisar Áudio com IA e Preencher Perfil
+          </button>
+        </div>
+
+        <!-- Formulário do Perfil Custom -->
+        <div class="mt-4 space-y-3">
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-zinc-300">Nome da Voz Customizada</label>
+            <input id="customName" type="text" placeholder="Ex: Padrão Limelight, Locutor Varejo SID, Institucional Pledge..." class="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-white focus:border-amber-500 focus:outline-none" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-zinc-300">Voz Base Neural</label>
+              <select id="customBaseVoice" class="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs text-white focus:border-amber-500 focus:outline-none"></select>
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-zinc-300">Idioma Padrão</label>
+              <select id="customLang" class="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs text-white focus:border-amber-500 focus:outline-none">
+                <option value="Português do Brasil (PT-BR)">Português (BR)</option>
+                <option value="English (US)">English (US)</option>
+                <option value="English (UK)">English (UK)</option>
+                <option value="Español (Neutro)">Español</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-zinc-300">Descrição Curta (Tag)</label>
+            <input id="customTag" type="text" placeholder="Ex: Sofisticada • Eventos Premium" class="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs text-white focus:border-amber-500 focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-zinc-300">Instrução Vocal Salva (DNA da Voz)</label>
+            <textarea id="customPrompt" rows="4" placeholder="Descreva o timbre, ritmo, pausas e intenção dessa voz..." class="w-full rounded-lg border border-zinc-800 bg-zinc-950 p-3 text-xs text-zinc-200 focus:border-amber-500 focus:outline-none"></textarea>
+          </div>
+
+          <button
+            id="saveCustomBtn"
+            type="button"
+            onclick="saveCustomVoice()"
+            class="gold-gradient w-full rounded-xl py-3 text-sm font-extrabold text-zinc-950 shadow-lg shadow-amber-500/20 transition hover:brightness-110"
+          >
+            💾 Salvar Voz na Nuvem (Para Todos os Usuários)
+          </button>
+        </div>
+      </div>
+
+      <!-- Lista de Vozes Salvas na Nuvem -->
+      <div class="glass rounded-2xl p-5 lg:col-span-6">
+        <div class="mb-3 flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-bold text-white">Banco Global de Vozes</h2>
+            <p class="text-xs text-zinc-400">Sincronizado com Cloudflare KV (salvo permanentemente).</p>
+          </div>
+          <button onclick="loadCloudVoices()" class="rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-zinc-300 hover:text-white">
+            🔄 Atualizar
+          </button>
+        </div>
+        <div id="customVoicesList" class="space-y-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const BASE_VOICES = [
+      { id: "Kore", name: "Kore", gender: "F", tag: "Firme • Sofisticada • Publicidade" },
+      { id: "Aoede", name: "Aoede", gender: "F", tag: "Calorosa • Natural • Acolhedora" },
+      { id: "Zephyr", name: "Zephyr", gender: "F", tag: "Clara • Moderna • Dinâmica" },
+      { id: "Leda", name: "Leda", gender: "F", tag: "Jovem • Leve • Simpática" },
+      { id: "Autonoe", name: "Autonoe", gender: "F", tag: "Expressiva • Vibrante • Eventos" },
+      { id: "Callirrhoe", name: "Callirrhoe", gender: "F", tag: "Suave • Tranquila • Institucional" },
+      { id: "Orus", name: "Orus", gender: "M", tag: "Firme • Corporativo • Executivo" },
+      { id: "Fenrir", name: "Fenrir", gender: "M", tag: "Potente • Épico • Trailers & Festivais" },
+      { id: "Charon", name: "Charon", gender: "M", tag: "Grave • Documental • Autoridade" },
+      { id: "Puck", name: "Puck", gender: "M", tag: "Energético • Jovem • Varejo/Social" },
+      { id: "Iapetus", name: "Iapetus", gender: "M", tag: "Articulado • Claro • Narração" },
+      { id: "Enceladus", name: "Enceladus", gender: "M", tag: "Intimista • Suave • Storytelling" }
+    ];
+
+    const STYLE_PRESETS = {
+      luxo: 'Fale com tom acolhedor, sofisticado e seguro, como uma locução publicitária de alto padrão para eventos. Ritmo fluido e envolvente, sem pressa, com elegância e calor humano.',
+      varejo: 'Fale com energia alta, ritmo ágil e entusiasmo comercial de impacto, destacando ofertas e chamadas para ação com dicção impecável e clareza.',
+      corporativo: 'Fale com postura executiva, confiante e objetiva, ritmo equilibrado e tom de autoridade serena para apresentação institucional e negócios.',
+      festival: 'Fale com energia vibrante de palco e festival, presença vocal marcante, ritmo pulsante e entusiasmo que prepara o público para uma grande experiência.',
+      documental: 'Fale de forma intimista, calma e cinematográfica, com pausas respiradas e emoção contida, como narração de documentário autoral.'
+    };
+
+    let customVoices = [];
+    let selectedVoice = { type: "base", id: "Kore", baseVoice: "Kore", name: "Kore" };
+    let currentFilter = "all";
+    let uploadedAudio = null; // { base64, mimeType, name }
+    let mediaRecorder = null;
+    let recordedChunks = [];
+
+    function getWorkerUrl() {
+      return (CONFIG.WORKER_URL || "").trim().replace(/\/+$/, "");
+    }
+
+    function isWorkerConfigured() {
+      const u = getWorkerUrl();
+      return u.startsWith("http") && !u.includes("SEU-SUBDOMINIO");
+    }
+
+    function showToast(msg, type = "info") {
+      const el = document.getElementById("toast");
+      el.className = "mb-5 rounded-xl border px-4 py-3 text-sm font-medium";
+      if (type === "error") {
+        el.classList.add("border-rose-500/40", "bg-rose-500/10", "text-rose-200");
+      } else if (type === "success") {
+        el.classList.add("border-emerald-500/40", "bg-emerald-500/10", "text-emerald-200");
+      } else {
+        el.classList.add("border-amber-500/40", "bg-amber-500/10", "text-amber-200");
+      }
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function hideToast() {
+      document.getElementById("toast").classList.add("hidden");
+    }
+
+    function setCloudStatus(ok, text) {
+      const dot = document.getElementById("cloudDot");
+      const label = document.getElementById("cloudText");
+      dot.className = `h-2 w-2 rounded-full ${ok ? "bg-emerald-400" : "bg-amber-400"}`;
+      label.textContent = text;
+    }
+
+    function switchTab(tab) {
+      const isStudio = tab === "studio";
+      document.getElementById("panelStudio").classList.toggle("hidden", !isStudio);
+      document.getElementById("panelCustom").classList.toggle("hidden", isStudio);
+      document.getElementById("panelCustom").classList.toggle("grid", !isStudio);
+
+      document.getElementById("tabStudio").className = isStudio
+        ? "rounded-lg bg-amber-500 px-4 py-2 text-xs font-bold text-zinc-950 transition sm:text-sm"
+        : "rounded-lg px-4 py-2 text-xs font-semibold text-zinc-400 transition hover:text-white sm:text-sm";
+      document.getElementById("tabCustom").className = !isStudio
+        ? "rounded-lg bg-amber-500 px-4 py-2 text-xs font-bold text-zinc-950 transition sm:text-sm"
+        : "rounded-lg px-4 py-2 text-xs font-semibold text-zinc-400 transition hover:text-white sm:text-sm";
+    }
+
+    function applyPreset(key) {
+      document.getElementById("styleInput").value = STYLE_PRESETS[key] || "";
+    }
+
+    function filterVoices(flt) {
+      currentFilter = flt;
+      ["all", "F", "M", "C"].forEach(k => {
+        const btn = document.getElementById(`flt-${k}`);
+        if (k === flt) {
+          btn.className = "rounded-md bg-zinc-800 px-2 py-1 font-semibold text-white";
+        } else {
+          btn.className = k === "C"
+            ? "rounded-md px-2 py-1 text-amber-400 hover:text-amber-300"
+            : "rounded-md px-2 py-1 text-zinc-400 hover:text-white";
+        }
+      });
+      renderVoiceGrid();
+    }
+
+    function selectVoice(type, id) {
+      if (type === "custom") {
+        const v = customVoices.find(x => x.id === id);
+        if (!v) return;
+        selectedVoice = { type: "custom", id: v.id, baseVoice: v.baseVoice, name: v.name };
+        if (v.prompt) document.getElementById("styleInput").value = v.prompt;
+        if (v.lang) document.getElementById("langSelect").value = v.lang;
+      } else {
+        const v = BASE_VOICES.find(x => x.id === id);
+        if (!v) return;
+        selectedVoice = { type: "base", id: v.id, baseVoice: v.id, name: v.name };
+      }
+      renderVoiceGrid();
+    }
+
+    function renderVoiceGrid() {
+      const grid = document.getElementById("voiceGrid");
+      const items = [];
+
+      if (currentFilter === "all" || currentFilter === "C") {
+        customVoices.forEach(v => {
+          const isActive = selectedVoice.type === "custom" && selectedVoice.id === v.id;
+          items.push(`
+            <button type="button" onclick="selectVoice('custom', '${v.id}')" class="voice-card ${isActive ? "active" : ""} flex w-full items-center justify-between rounded-xl border border-amber-500/25 bg-amber-500/5 px-3.5 py-2.5 text-left transition hover:border-amber-500/60">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-amber-300">✨ ${escapeHtml(v.name)}</span>
+                  <span class="rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300">CUSTOM</span>
+                </div>
+                <p class="mt-0.5 text-[11px] text-zinc-400">${escapeHtml(v.tag || "Base: " + v.baseVoice)}</p>
+              </div>
+              <span class="text-[11px] text-zinc-500">${escapeHtml(v.baseVoice)}</span>
+            </button>
+          `);
+        });
+      }
+
+      if (currentFilter !== "C") {
+        BASE_VOICES.filter(v => currentFilter === "all" || v.gender === currentFilter).forEach(v => {
+          const isActive = selectedVoice.type === "base" && selectedVoice.id === v.id;
+          const badge = v.gender === "F"
+            ? '<span class="rounded bg-fuchsia-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-fuchsia-300">MULHER</span>'
+            : '<span class="rounded bg-sky-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-sky-300">HOMEM</span>';
+          items.push(`
+            <button type="button" onclick="selectVoice('base', '${v.id}')" class="voice-card ${isActive ? "active" : ""} flex w-full items-center justify-between rounded-xl border border-zinc-800 bg-zinc-900/60 px-3.5 py-2.5 text-left transition hover:border-zinc-700">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-white">${v.name}</span>
+                  ${badge}
+                </div>
+                <p class="mt-0.5 text-[11px] text-zinc-400">${v.tag}</p>
+              </div>
+              <span class="text-xs text-amber-400">${isActive ? "●" : ""}</span>
+            </button>
+          `);
+        });
+      }
+
+      grid.innerHTML = items.join("") || '<p class="py-6 text-center text-xs text-zinc-500">Nenhuma voz encontrada neste filtro.</p>';
+    }
+
+    function renderCustomVoicesList() {
+      document.getElementById("customCount").textContent = customVoices.length;
+      const list = document.getElementById("customVoicesList");
+      if (!customVoices.length) {
+        list.innerHTML = '<div class="rounded-xl border border-zinc-800 bg-zinc-950/60 p-6 text-center text-xs text-zinc-500">Nenhuma voz customizada salva ainda. Crie a primeira ao lado!</div>';
+        return;
+      }
+      list.innerHTML = customVoices.map(v => `
+        <div class="rounded-xl border border-zinc-800 bg-zinc-950/70 p-3.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h4 class="text-sm font-bold text-amber-300">✨ ${escapeHtml(v.name)}</h4>
+              <p class="text-[11px] text-zinc-400">Base: <strong>${escapeHtml(v.baseVoice)}</strong> • ${escapeHtml(v.lang || "PT-BR")} ${v.tag ? "• " + escapeHtml(v.tag) : ""}</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="useCustomVoice('${v.id}')" class="rounded-lg bg-amber-500/20 px-2.5 py-1 text-[11px] font-bold text-amber-300 hover:bg-amber-500 hover:text-zinc-950">Usar</button>
+              <button onclick="deleteCustomVoice('${v.id}')" class="rounded-lg bg-rose-500/15 px-2.5 py-1 text-[11px] font-semibold text-rose-300 hover:bg-rose-500 hover:text-white">Excluir</button>
+            </div>
+          </div>
+          <p class="mt-2 line-clamp-2 text-xs text-zinc-400">${escapeHtml(v.prompt || "")}</p>
+        </div>
+      `).join("");
+    }
+
+    function useCustomVoice(id) {
+      selectVoice("custom", id);
+      switchTab("studio");
+      showToast("Voz customizada carregada no estúdio!", "success");
+    }
+
+    // ==================== CLOUDFLARE KV SYNC ====================
+    async function loadCloudVoices() {
+      if (!isWorkerConfigured()) {
+        setCloudStatus(false, "Configure WORKER_URL");
+        const local = localStorage.getItem("felipe_custom_voices");
+        if (local) customVoices = JSON.parse(local);
+        renderVoiceGrid();
+        renderCustomVoicesList();
+        return;
+      }
+
+      try {
+        const res = await fetch(`${getWorkerUrl()}/voices`);
+        if (!res.ok) throw new Error("Erro ao ler KV");
+        const data = await res.json();
+        customVoices = Array.isArray(data) ? data : [];
+        localStorage.setItem("felipe_custom_voices", JSON.stringify(customVoices));
+        setCloudStatus(true, "Nuvem conectada");
+      } catch (err) {
+        console.error(err);
+        const local = localStorage.getItem("felipe_custom_voices");
+        if (local) customVoices = JSON.parse(local);
+        setCloudStatus(false, "Modo local (verifique Worker)");
+      }
+      renderVoiceGrid();
+      renderCustomVoicesList();
+    }
+
+    async function persistCloudVoices() {
+      localStorage.setItem("felipe_custom_voices", JSON.stringify(customVoices));
+      if (!isWorkerConfigured()) return;
+      const res = await fetch(`${getWorkerUrl()}/voices`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(customVoices)
+      });
+      if (!res.ok) throw new Error("Falha ao salvar no Cloudflare KV");
+    }
+
+    async function saveCustomVoice() {
+      hideToast();
+      const name = document.getElementById("customName").value.trim();
+      const baseVoice = document.getElementById("customBaseVoice").value;
+      const lang = document.getElementById("customLang").value;
+      const tag = document.getElementById("customTag").value.trim();
+      const prompt = document.getElementById("customPrompt").value.trim();
+
+      if (!name) return showToast("Dê um nome para a voz customizada.", "error");
+
+      const newVoice = {
+        id: "cv_" + Date.now(),
+        name,
+        baseVoice,
+        lang,
+        tag: tag || "Perfil Customizado",
+        prompt
+      };
+
+      customVoices.unshift(newVoice);
+      try {
+        await persistCloudVoices();
+        renderVoiceGrid();
+        renderCustomVoicesList();
+        document.getElementById("customName").value = "";
+        document.getElementById("customTag").value = "";
+        document.getElementById("customPrompt").value = "";
+        showToast(`Voz "${name}" salva permanentemente na nuvem!`, "success");
+      } catch (e) {
+        showToast("Salva localmente, mas houve erro ao sincronizar com a nuvem: " + e.message, "error");
+      }
+    }
+
+    async function deleteCustomVoice(id) {
+      if (!confirm("Remover esta voz customizada do banco global?")) return;
+      customVoices = customVoices.filter(v => v.id !== id);
+      try {
+        await persistCloudVoices();
+        renderVoiceGrid();
+        renderCustomVoicesList();
+        showToast("Voz removida.", "info");
+      } catch (e) {
+        showToast("Erro ao remover da nuvem: " + e.message, "error");
+      }
+    }
+
+    // ==================== GERAÇÃO DE ÁUDIO (GEMINI TTS) ====================
+    async function generateSpeech() {
+      hideToast();
+      if (!isWorkerConfigured()) {
+        return showToast("Configure a URL do seu Cloudflare Worker na variável WORKER_URL no topo do arquivo.", "error");
+      }
+
+      const script = document.getElementById("scriptInput").value.trim();
+      const style = document.getElementById("styleInput").value.trim();
+      const lang = document.getElementById("langSelect").value;
+
+      if (!script) return showToast("Escreva um roteiro antes de gerar a locução.", "error");
+
+      const btn = document.getElementById("generateBtn");
+      const spinner = document.getElementById("genSpinner");
+      const label = document.getElementById("genLabel");
+      btn.disabled = true;
+      spinner.classList.remove("hidden");
+      label.textContent = "Gerando locução neural...";
+
+      try {
+        const fullPrompt = style
+          ? `Idioma: ${lang}.\nInstruções de interpretação: ${style}\n\nLeia exatamente o texto abaixo:\n${script}`
+          : `Idioma: ${lang}.\n\nLeia exatamente o texto abaixo:\n${script}`;
+
+        const res = await fetch(getWorkerUrl(), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            model: CONFIG.TTS_MODEL,
+            payload: {
+              contents: [{ parts: [{ text: fullPrompt }] }],
+              generationConfig: {
+                responseModalities: ["AUDIO"],
+                speechConfig: {
+                  voiceConfig: {
+                    prebuiltVoiceConfig: {
+                      voiceName: selectedVoice.baseVoice
+                    }
+                  }
+                }
+              }
+            }
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok || data.error) {
+          throw new Error(data.error?.message || `Erro HTTP ${res.status}`);
+        }
+
+        const part = data?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+        if (!part?.inlineData?.data) {
+          throw new Error("A API não retornou dados de áudio. Tente ajustar o texto.");
+        }
+
+        const mime = part.inlineData.mimeType || "audio/L16;codec=pcm;rate=24000";
+        const b64 = part.inlineData.data;
+
+        let wavBlob;
+        if (mime.includes("wav") || mime.includes("mpeg") || mime.includes("mp3")) {
+          wavBlob = base64ToBlob(b64, mime);
+        } else {
+          const rateMatch = mime.match(/rate=(\d+)/);
+          const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+          wavBlob = pcmBase64ToWavBlob(b64, sampleRate);
+        }
+
+        const url = URL.createObjectURL(wavBlob);
+        const player = document.getElementById("audioPlayer");
+        player.src = url;
+        player.play().catch(() => {});
+
+        const dl = document.getElementById("downloadLink");
+        dl.href = url;
+        dl.download = `locucao-${selectedVoice.name.toLowerCase().replace(/\s+/g, "-")}-${Date.now()}.wav`;
+
+        document.getElementById("resultMeta").textContent = `Voz: ${selectedVoice.name} (${selectedVoice.baseVoice}) • ${lang} • WAV 24kHz`;
+        document.getElementById("resultCard").classList.remove("hidden");
+        showToast("Locução gerada com sucesso!", "success");
+      } catch (err) {
+        console.error(err);
+        showToast("Erro ao gerar locução: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        spinner.classList.add("hidden");
+        label.textContent = "🎙️ Gerar Locução em Alta Qualidade";
+      }
+    }
+
+    // ==================== ANÁLISE DE ÁUDIO DE REFERÊNCIA ====================
+    function handleAudioFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const base64 = reader.result.split(",")[1];
+        uploadedAudio = { base64, mimeType: file.type || "audio/mpeg", name: file.name };
+        document.getElementById("refFileName").textContent = `Áudio pronto: ${file.name}`;
+        document.getElementById("analyzeBtn").classList.remove("hidden");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function toggleRecording() {
+      const btn = document.getElementById("recBtn");
+      if (mediaRecorder && mediaRecorder.state === "recording") {
+        mediaRecorder.stop();
+        btn.textContent = "🔴 Gravar Microfone";
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        recordedChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          const blob = new Blob(recordedChunks, { type: "audio/webm" });
+          const reader = new FileReader();
+          reader.onload = () => {
+            uploadedAudio = { base64: reader.result.split(",")[1], mimeType: "audio/webm", name: "gravacao-microfone.webm" };
+            document.getElementById("refFileName").textContent = "Gravação capturada! Clique abaixo para analisar.";
+            document.getElementById("analyzeBtn").classList.remove("hidden");
+          };
+          reader.readAsDataURL(blob);
+        };
+        mediaRecorder.start();
+        btn.textContent = "⏹️ Parar Gravação";
+      } catch (e) {
+        showToast("Não foi possível acessar o microfone: " + e.message, "error");
+      }
+    }
+
+    async function analyzeReferenceAudio() {
+      if (!uploadedAudio) return;
+      if (!isWorkerConfigured()) return showToast("Configure a WORKER_URL primeiro.", "error");
+
+      const btn = document.getElementById("analyzeBtn");
+      btn.disabled = true;
+      btn.textContent = "Analisando timbre e ritmo com Gemini...";
+
+      try {
+        const voiceNames = BASE_VOICES.map(v => `${v.id} (${v.gender === "F" ? "Mulher" : "Homem"}: ${v.tag})`).join(", ");
+        const prompt = `Analise o áudio em anexo e extraia o perfil vocal do locutor para replicarmos esse estilo em síntese de voz.
+Retorne APENAS um JSON válido (sem markdown) com as chaves:
+- "baseVoice": escolha a voz mais próxima desta lista exata: ${voiceNames} (retorne apenas o ID, ex: "Kore" ou "Orus")
+- "tag": 3 palavras curtas descrevendo o estilo (ex: "Grave • Firme • Publicitária")
+- "prompt": uma instrução detalhada em português de direção vocal (timbre, ritmo, pausas, energia, emoção e intenção) para replicar essa fala.`;
+
+        const res = await fetch(getWorkerUrl(), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            model: CONFIG.ANALYSIS_MODEL,
+            payload: {
+              contents: [{
+                parts: [
+                  { text: prompt },
+                  { inlineData: { mimeType: uploadedAudio.mimeType, data: uploadedAudio.base64 } }
+                ]
+              }]
+            }
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error?.message || `Erro HTTP ${res.status}`);
+
+        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+        if (!jsonMatch) throw new Error("Não foi possível interpretar a resposta da IA.");
+
+        const parsed = JSON.parse(jsonMatch[0]);
+        if (parsed.baseVoice && BASE_VOICES.some(v => v.id === parsed.baseVoice)) {
+          document.getElementById("customBaseVoice").value = parsed.baseVoice;
+        }
+        if (parsed.tag) document.getElementById("customTag").value = parsed.tag;
+        if (parsed.prompt) document.getElementById("customPrompt").value = parsed.prompt;
+
+        showToast("Perfil vocal extraído! Dê um nome e clique em Salvar na Nuvem.", "success");
+      } catch (err) {
+        showToast("Erro ao analisar áudio: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✨ Analisar Áudio com IA e Preencher Perfil";
+      }
+    }
+
+    // ==================== BACKUP JSON ====================
+    function exportVoices() {
+      const blob = new Blob([JSON.stringify(customVoices, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "vozes-felipe-audiovisual.json";
+      a.click();
+    }
+
+    async function importVoices(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const arr = JSON.parse(text);
+        if (!Array.isArray(arr)) throw new Error("Formato inválido");
+        customVoices = arr;
+        await persistCloudVoices();
+        renderVoiceGrid();
+        renderCustomVoicesList();
+        showToast("Vozes importadas e sincronizadas na nuvem!", "success");
+      } catch (e) {
+        showToast("Erro ao importar JSON: " + e.message, "error");
+      }
+    }
+
+    // ==================== HELPERS DE ÁUDIO WAV ====================
+    function base64ToBlob(base64, mimeType) {
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return new Blob([bytes], { type: mimeType });
+    }
+
+    function pcmBase64ToWavBlob(base64Pcm, sampleRate = 24000) {
+      const binary = atob(base64Pcm);
+      const pcmLength = binary.length;
+      const buffer = new ArrayBuffer(44 + pcmLength);
+      const view = new DataView(buffer);
+
+      const writeStr = (offset, str) => {
+        for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+      };
+
+      writeStr(0, "RIFF");
+      view.setUint32(4, 36 + pcmLength, true);
+      writeStr(8, "WAVE");
+      writeStr(12, "fmt ");
+      view.setUint32(16, 16, true);       // PCM chunk size
+      view.setUint16(20, 1, true);        // Linear PCM
+      view.setUint16(22, 1, true);        // Mono
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true); // ByteRate (16-bit mono)
+      view.setUint16(32, 2, true);        // BlockAlign
+      view.setUint16(34, 16, true);       // BitsPerSample
+      writeStr(36, "data");
+      view.setUint32(40, pcmLength, true);
+
+      const bytes = new Uint8Array(buffer, 44);
+      for (let i = 0; i < pcmLength; i++) bytes[i] = binary.charCodeAt(i);
+
+      return new Blob([buffer], { type: "audio/wav" });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
+    }
+
+    // ==================== INICIALIZAÇÃO ====================
+    function init() {
+      const baseSelect = document.getElementById("customBaseVoice");
+      baseSelect.innerHTML = BASE_VOICES.map(v => `<option value="${v.id}">${v.name} (${v.gender === "F" ? "Mulher" : "Homem"} — ${v.tag})</option>`).join("");
+
+      const scriptEl = document.getElementById("scriptInput");
+      const updateCount = () => {
+        document.getElementById("charCount").textContent = `${scriptEl.value.length} caracteres`;
+      };
+      scriptEl.addEventListener("input", updateCount);
+      updateCount();
+
+      if (!isWorkerConfigured()) {
+        document.getElementById("setupBanner").classList.remove("hidden");
+      }
+
+      loadCloudVoices();
+    }
+
+    init();
+  </script>
+</body>
+</html>
