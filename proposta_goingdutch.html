@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proposta Comercial | Felipe Audiovisual x Going Dutch</title>
+  <meta name="description" content="Identidade sonora original (entrega até 15/12) e pacote inicial de conteúdo para o lançamento do Going Dutch." />
+  <meta name="theme-color" content="#0F172A" />
+  <link rel="canonical" href="https://pledgeventures.github.io/audiovisual/proposta_goingdutch" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Felipe Audiovisual" />
+  <meta property="og:url" content="https://pledgeventures.github.io/audiovisual/proposta_goingdutch" />
+  <meta property="og:title" content="Proposta Comercial | Felipe Audiovisual x Going Dutch" />
+  <meta property="og:description" content="Identidade sonora original (entrega até 15/12) e pacote inicial de conteúdo para o lançamento do Going Dutch." />
+  <meta property="og:image" content="https://pledgeventures.github.io/audiovisual/preview-goingdutch.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Proposta Comercial Felipe Audiovisual x Going Dutch" />
+
+  <!-- Twitter / X Preview -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Proposta Comercial | Felipe Audiovisual x Going Dutch" />
+  <meta name="twitter:description" content="Identidade sonora original (entrega até 15/12) e pacote inicial de conteúdo para o lançamento do Going Dutch." />
+  <meta name="twitter:image" content="https://pledgeventures.github.io/audiovisual/preview-goingdutch.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            ink: '#111827',
+            muted: '#6B7280',
+            surface: '#F9FAFB',
+            accent: '#0F766E',
+            accentDark: '#115E59',
+            accentSoft: '#F0FDFA',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #F8FAFC;
+      color: #111827;
+      -webkit-font-smoothing: antialiased;
+    }
+    .glass-card {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.03);
+    }
+    .wave-bar {
+      animation: wavePulse 2.4s ease-in-out infinite;
+      transform-origin: center;
+    }
+    @keyframes wavePulse {
+      0%, 100% { transform: scaleY(0.45); opacity: 0.65; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF; }
+      .glass-card { box-shadow: none; border-color: #D1D5DB; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-900">
+
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200/80 no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-xs tracking-tight shrink-0">
+          FA
+        </div>
+        <div class="truncate">
+          <span class="font-semibold text-sm text-slate-900">Felipe Audiovisual</span>
+          <span class="text-slate-400 mx-1.5">x</span>
+          <span class="font-medium text-sm text-teal-700">Going Dutch</span>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-5 text-xs font-medium text-slate-600">
+        <a href="#fase-1" class="hover:text-slate-900 transition-colors">Fase 1: Trilha</a>
+        <a href="#cronograma" class="hover:text-slate-900 transition-colors">Cronograma</a>
+        <a href="#fase-2" class="hover:text-slate-900 transition-colors">Fase 2: Conteúdo</a>
+        <a href="#fechamento" class="hover:text-slate-900 transition-colors">Investimento</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-print" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 transition-colors">
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Salvar PDF</span>
+        </button>
+        <a href="#fechamento" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-medium hover:bg-slate-800 transition-colors">
+          Aprovar início
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+
+    <!-- Studio Config Banner (only visible in Studio Mode) -->
+    <section id="studio-panel" class="hidden glass-card rounded-2xl p-5 border-teal-300 bg-teal-50/50 no-print">
+      <div class="flex items-center justify-between gap-4 mb-4">
+        <div class="flex items-center gap-2">
+          <i data-lucide="sliders" class="w-4 h-4 text-teal-700"></i>
+          <h2 class="text-sm font-semibold text-teal-950">Modo Produtor (Ajuste rápido antes de enviar)</h2>
+        </div>
+        <button id="btn-close-studio" type="button" class="text-xs font-medium text-teal-800 hover:underline">Fechar editor</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <label class="block">
+          <span class="text-slate-600 font-medium block mb-1">Fase 1: Trilha (R$)</span>
+          <input id="input-p1-total" type="number" min="0" step="50" value="1000" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600" />
+        </label>
+        <label class="block">
+          <span class="text-slate-600 font-medium block mb-1">Fase 1: Entrada Hoje (R$)</span>
+          <input id="input-p1-entry" type="number" min="0" step="50" value="500" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600" />
+        </label>
+        <label class="block">
+          <span class="text-slate-600 font-medium block mb-1">Fase 2: Por Persona (R$)</span>
+          <input id="input-p2-unit" type="number" min="0" step="50" value="500" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600" />
+        </label>
+        <label class="block">
+          <span class="text-slate-600 font-medium block mb-1">Chave Pix (opcional)</span>
+          <input id="input-pix-key" type="text" placeholder="Ex: 19981819846 ou e-mail" value="" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600" />
+        </label>
+      </div>
+    </section>
+
+    <!-- Hero -->
+    <section class="glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+        <div class="space-y-4 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-teal-600"></span>
+            Proposta de Parceria de Lançamento · 11/12/2026
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 leading-tight">
+            Identidade Sonora e Conteúdo para o lançamento do Going Dutch
+          </h1>
+
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Preparada para <strong class="text-slate-900">Douglas Rocha</strong> após nossa reunião de alinhamento. Escopo dividido em duas etapas independentes para começarmos a produção musical ainda hoje, com entrega fechada até terça-feira (15/12), mantendo o caixa leve durante a fase de lançamento.
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-1 text-xs text-slate-600">
+            <div class="inline-flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-lg">
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-500"></i>
+              Entrega Fase 1: <strong class="text-slate-900">Terça, 15/12/2026</strong>
+            </div>
+            <div class="inline-flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-lg">
+              <i data-lucide="music" class="w-3.5 h-3.5 text-slate-500"></i>
+              Referência: <strong class="text-slate-900">Sticky Fingers (These Girls)</strong>
+            </div>
+            <div class="inline-flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-lg">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-slate-500"></i>
+              Condição Especial: <strong class="text-slate-900">Parceiro Fundador</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Minimalist Audio Identity Card (Hover / Tap to play preview.mp3) -->
+        <div id="audio-preview-card" role="button" tabindex="0" aria-label="Ouvir prévia da trilha sonora" class="lg:w-72 shrink-0 rounded-2xl bg-slate-900 border border-slate-800 hover:border-teal-400/70 text-white p-5 flex flex-col justify-between gap-4 cursor-pointer transition-all select-none group">
+          <audio id="preview-audio" src="preview.mp3" preload="metadata"></audio>
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Assinatura Sonora</span>
+            <span id="audio-status-badge" class="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-teal-500/20 text-teal-300 font-medium">
+              <i data-lucide="volume-2" class="w-3 h-3"></i>
+              <span id="audio-status-label">Prévia</span>
+            </span>
+          </div>
+          <div id="audio-visualizer" class="flex items-center justify-center gap-1.5 h-16" aria-hidden="true">
+            <div class="audio-bar w-1.5 h-7 rounded-full bg-teal-400 wave-bar transition-transform duration-75" style="animation-delay: 0.0s"></div>
+            <div class="audio-bar w-1.5 h-12 rounded-full bg-teal-300 wave-bar transition-transform duration-75" style="animation-delay: 0.2s"></div>
+            <div class="audio-bar w-1.5 h-16 rounded-full bg-teal-400 wave-bar transition-transform duration-75" style="animation-delay: 0.4s"></div>
+            <div class="audio-bar w-1.5 h-10 rounded-full bg-teal-200 wave-bar transition-transform duration-75" style="animation-delay: 0.6s"></div>
+            <div class="audio-bar w-1.5 h-14 rounded-full bg-teal-400 wave-bar transition-transform duration-75" style="animation-delay: 0.8s"></div>
+            <div class="audio-bar w-1.5 h-8 rounded-full bg-teal-300 wave-bar transition-transform duration-75" style="animation-delay: 1.0s"></div>
+            <div class="audio-bar w-1.5 h-15 rounded-full bg-teal-400 wave-bar transition-transform duration-75" style="animation-delay: 1.2s"></div>
+            <div class="audio-bar w-1.5 h-11 rounded-full bg-teal-200 wave-bar transition-transform duration-75" style="animation-delay: 1.4s"></div>
+            <div class="audio-bar w-1.5 h-6 rounded-full bg-teal-400 wave-bar transition-transform duration-75" style="animation-delay: 1.6s"></div>
+          </div>
+          <div class="space-y-1.5">
+            <p class="text-xs font-semibold text-white">Sensação de alívio e controle</p>
+            <p class="text-[11px] text-slate-400 leading-relaxed">
+              Clima de fim de episódio: depois da correria do salão e do caixa, tudo se resolve e o dono finalmente respira tranquilo.
+            </p>
+            <p id="audio-hint" class="text-[10px] font-medium text-teal-300/90 pt-1">
+              Passe o mouse ou toque para ouvir a prévia
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phase 1: Music Production -->
+    <section id="fase-1" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Etapa 1 · Aprovação Imediata</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Produção Musical e Identidade Sonora</h2>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span class="text-xs text-slate-400 line-through">Tabela: R$ 1.800</span>
+          <span id="display-p1-badge" class="text-lg font-bold text-slate-900">R$ 1.000</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="glass-card rounded-2xl p-5 space-y-2.5">
+          <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center">
+            <i data-lucide="audio-waveform" class="w-4 h-4"></i>
+          </div>
+          <h3 class="font-semibold text-sm text-slate-900">Trilha Instrumental Original</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Composição exclusiva inspirada no groove relaxado de <em>These Girls</em> (Sticky Fingers), construída para traduzir solução, leveza e fluidez em vídeos do app.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 space-y-2.5">
+          <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center">
+            <i data-lucide="scissors" class="w-4 h-4"></i>
+          </div>
+          <h3 class="font-semibold text-sm text-slate-900">Pacote de Cortes Prontos</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Entrega da versão completa (60s a 90s) mais cortes editados de 15s e 30s com finalização limpa, prontos para Reels, Stories, Shorts e demonstrações.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 space-y-2.5">
+          <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center">
+            <i data-lucide="file-check-2" class="w-4 h-4"></i>
+          </div>
+          <h3 class="font-semibold text-sm text-slate-900">Master, Ajustes e Licença</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Mixagem e masterização profissional em WAV (alta definição) e MP3, até 2 rodadas de ajustes incluídas e liberação de uso comercial digital para o Going Dutch.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline & Commitments -->
+    <section id="cronograma" class="glass-card rounded-2xl p-6 sm:p-7 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Compromisso de Entrega</span>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">Cronograma da Fase 1</h2>
+        </div>
+        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-teal-800 bg-teal-50 px-3 py-1 rounded-full self-start sm:self-auto">
+          <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+          Início imediato após entrada
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="rounded-xl border border-teal-200 bg-teal-50/40 p-4 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-teal-800">Hoje · Sex, 11/12</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-teal-700 text-white">Passo 1</span>
+          </div>
+          <p class="text-sm font-semibold text-slate-900">Aceite e Início da Produção</p>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Confirmação da proposta e Pix de entrada (<span class="js-p1-entry font-semibold text-slate-900">R$ 500</span>). Início imediato do arranjo e estrutura harmônica.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-4 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700">Sáb a Seg · 12 a 14/12</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-200 text-slate-700">Passo 2</span>
+          </div>
+          <p class="text-sm font-semibold text-slate-900">Prévia e Alinhamento</p>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Envio de prévia da trilha pelo WhatsApp para você sentir o clima, validar a dinâmica e pedir ajustes de direção antes da masterização.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-4 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700">Terça · 15/12</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-900 text-white">Entrega</span>
+          </div>
+          <p class="text-sm font-semibold text-slate-900">Entrega Final e Registros</p>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Master final em WAV/MP3 + cortes (15s, 30s e completo) + liberação de uso mediante acerto dos <span class="js-p1-balance font-semibold text-slate-900">R$ 500</span> restantes.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phase 2: 3 Personas + Social Content -->
+    <section id="fase-2" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Etapa 2 · Pré-reserva Opcional (até 20/12/2026)</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">3 Personas e Pacote Inicial de Conteúdo</h2>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span class="text-xs text-slate-500">Condição de parceria:</span>
+          <span id="display-p2-unit-badge" class="text-base font-bold text-slate-900">R$ 500 / frente</span>
+        </div>
+      </div>
+
+      <p class="text-sm text-slate-600">
+        Cada frente social terá sua persona mapeada (tom de voz, referências e dores reais) e um pacote inicial de <strong class="text-slate-900">10 peças prontas para publicar</strong>, combinando artes estáticas, carrosséis, vídeos curtos e peças com áudio/trilha. Pagamento facilitado e parcelado até o final de janeiro de 2027.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Persona 1 -->
+        <button type="button" data-persona="donos" class="persona-card text-left glass-card rounded-2xl p-5 space-y-3 transition-all hover:border-teal-400 focus:outline-none">
+          <div class="flex items-start justify-between gap-2">
+            <div class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+              <i data-lucide="store" class="w-4 h-4"></i>
+            </div>
+            <span class="persona-check inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
+              Opcional
+            </span>
+          </div>
+          <div>
+            <h3 class="font-semibold text-sm text-slate-900">1. Donos de Bares e Restaurantes</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Decisores que adotam a plataforma</p>
+          </div>
+          <ul class="text-xs text-slate-600 space-y-1.5">
+            <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-teal-600 shrink-0 mt-0.5"></i> Foco em controle de ponta a ponta (estoque, caixa, NF, equipe)</li>
+            <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-teal-600 shrink-0 mt-0.5"></i> Linguagem prática de dono experiente, sem jargão técnico</li>
+            <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-teal-600 shrink-0 mt-0.5"></i> 10 peças iniciais (carrosséis, estáticos, vídeo e áudio)</li>
+          </ul>
+        </button>
+
+        <!-- Persona 2 -->
+        <button type="button" data-persona="garcons" class="persona-card text-left glass-card rounded-2xl p-5 space-y-3 transition-all hover:border-teal-400 focus:outline-none">
+          <div class="flex items-start justify-between gap-2">
+            <div class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+              <i data-lucide="users" class="w-4 h-4"></i>
+            </div>
+            <span class="persona-check inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
+              Opcional
+            </span>
+          </div>
+          <div>
+            <h3 class="font-semibold text-sm text-slate-900">2. Garçons e Equipe de Salão</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Canal estratégico de entrada e indicação</p>
+          </div>
+          <ul class="text-xs text-slate-600 space-y-1.5">
+            <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-teal-600 shrink-0 mt-0.5"></i> Pesquisa de influenciadores e criadores do nicho de salão</li>
+            <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-teal-600 shrink-0 mt-0.5"></i> Agilidade no pedido, zero confusão na mesa e menos estresse</li>
+            <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-teal-600 shrink-0 mt-0.5"></i> 10 peças iniciais (humor real de salão + utilidade)</li>
+          </ul>
+        </button>
+
+        <!-- Persona 3 -->
+        <button type="button" data-persona="clientes" class="persona-card text-left glass-card rounded-2xl p-5 space-y-3 transition-all hover:border-teal-400 focus:outline-none">
+          <div class="flex items-start justify-between gap-2">
+            <div class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+              <i data-lucide="utensils" class="w-4 h-4"></i>
+            </div>
+            <span class="persona-check inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
+              Opcional
+            </span>
+          </div>
+          <div>
+            <h3 class="font-semibold text-sm text-slate-900">3. Cliente Final (Consumidor)</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Público que consome nos bares e pede delivery</p>
+          </div>
+          <ul class="text-xs text-slate-600 space-y-1.5">
+            <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-teal-600 shrink-0 mt-0.5"></i> Experiência leve: pedir rápido, dividir conta sem dor de cabeça</li>
+            <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-teal-600 shrink-0 mt-0.5"></i> Estética convidativa para gerar desejo e retenção</li>
+            <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-teal-600 shrink-0 mt-0.5"></i> 10 peças iniciais prontas para o Instagram do público final</li>
+          </ul>
+        </button>
+      </div>
+    </section>
+
+    <!-- Interactive Checkout / Summary & Acceptance -->
+    <section id="fechamento" class="glass-card rounded-3xl p-6 sm:p-8 border-slate-300">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Left: Selection Controls -->
+        <div class="lg:col-span-7 space-y-5">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Resumo e Fechamento</span>
+            <h2 class="text-xl font-bold text-slate-900 mt-0.5">Escolha o que deseja aprovar hoje</h2>
+            <p class="text-xs text-slate-600 mt-1">
+              Você pode iniciar hoje apenas com a Fase 1 (Trilha Sonora) e ativar a Fase 2 na terça-feira, ou já pré-reservar as frentes de conteúdo abaixo.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <!-- Fixed Phase 1 Row -->
+            <div class="rounded-xl border-2 border-teal-600 bg-teal-50/40 p-4 flex items-center justify-between gap-4">
+              <div class="flex items-start gap-3">
+                <div class="w-5 h-5 rounded-md bg-teal-700 text-white flex items-center justify-center mt-0.5 shrink-0">
+                  <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-slate-900">Fase 1: Trilha Sonora Original (Going Dutch)</p>
+                  <p class="text-xs text-slate-600">Entrega até terça, 15/12 · 50% entrada hoje + 50% na entrega</p>
+                </div>
+              </div>
+              <span id="summary-p1-price" class="text-sm font-bold text-slate-900 shrink-0">R$ 1.000</span>
+            </div>
+
+            <!-- Toggle All Phase 2 -->
+            <div class="rounded-xl border border-slate-200 bg-white p-4 space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-sm font-semibold text-slate-900">Fase 2: Pacotes de Persona + 10 Peças cada</p>
+                  <p class="text-xs text-slate-500">Prazo até 20/12 · Pagamento parcelado até 31/01/2027</p>
+                </div>
+                <button id="btn-toggle-all-p2" type="button" class="text-xs font-semibold text-teal-700 hover:text-teal-900 bg-teal-50 hover:bg-teal-100 px-3 py-1.5 rounded-lg transition-colors shrink-0">
+                  Selecionar as 3
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+                <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-50 text-xs font-medium text-slate-700">
+                  <input type="checkbox" class="p2-checkbox accent-teal-700 w-4 h-4 rounded" value="donos" />
+                  <span>Donos de Bar</span>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-50 text-xs font-medium text-slate-700">
+                  <input type="checkbox" class="p2-checkbox accent-teal-700 w-4 h-4 rounded" value="garcons" />
+                  <span>Garçons</span>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-50 text-xs font-medium text-slate-700">
+                  <input type="checkbox" class="p2-checkbox accent-teal-700 w-4 h-4 rounded" value="clientes" />
+                  <span>Cliente Final</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional Note -->
+          <div>
+            <label for="client-note" class="block text-xs font-medium text-slate-700 mb-1.5">Observação rápida (opcional)</label>
+            <input id="client-note" type="text" placeholder="Ex: Quero começar hoje, pode mandar a chave Pix" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+        </div>
+
+        <!-- Right: Financial Breakdown & CTA -->
+        <div class="lg:col-span-5 rounded-2xl bg-slate-900 text-white p-6 flex flex-col justify-between gap-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Resumo Financeiro</span>
+              <span class="text-xs text-teal-400 font-medium">Sem taxa oculta</span>
+            </div>
+
+            <div class="space-y-2.5 text-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-300">Fase 1 (Trilha + Cortes + Licença)</span>
+                <span id="calc-p1-total" class="font-semibold">R$ 1.000</span>
+              </div>
+              <div id="calc-p2-row" class="hidden flex items-center justify-between">
+                <span id="calc-p2-label" class="text-slate-300">Fase 2 (0 frentes)</span>
+                <span id="calc-p2-total" class="font-semibold">R$ 0</span>
+              </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-slate-400">Total selecionado</span>
+                <span id="calc-grand-total" class="text-2xl font-bold text-white">R$ 1.000</span>
+              </div>
+              <div class="rounded-xl bg-teal-500/15 border border-teal-500/30 p-3 space-y-1">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-teal-200 font-medium">Entrada via Pix hoje (11/12)</span>
+                  <span id="calc-today-pix" class="text-sm font-bold text-teal-300">R$ 500</span>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-slate-300">
+                  <span>Na entrega da trilha (Terça, 15/12)</span>
+                  <span id="calc-delivery-pix" class="font-medium">R$ 500</span>
+                </div>
+                <div id="calc-p2-terms" class="hidden flex items-center justify-between text-[11px] text-slate-300 pt-1 border-t border-teal-500/20">
+                  <span>Fase 2 (parcelado até 31/01/2027)</span>
+                  <span id="calc-p2-installments" class="font-medium">R$ 0</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="pix-box" class="hidden rounded-xl bg-slate-800/90 border border-slate-700 p-3 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <span class="text-[10px] uppercase tracking-wider text-slate-400 block">Chave Pix</span>
+                <span id="pix-key-display" class="text-xs font-mono text-white truncate block"></span>
+              </div>
+              <button id="btn-copy-pix" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-medium text-white shrink-0 transition-colors">
+                Copiar
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 no-print">
+            <a id="btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold text-sm transition-colors">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              Confirmar e iniciar no WhatsApp
+            </a>
+            <button id="btn-copy-summary" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs transition-colors">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              Copiar resumo do aceite
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 pb-6 text-xs text-slate-500">
+      <p>Felipe Audiovisual · Campinas/SP · +55 (19) 98181-9846</p>
+      <div class="flex items-center gap-4 no-print">
+        <span>Proposta válida para início em Dezembro/2026</span>
+        <button id="btn-open-studio" type="button" class="text-slate-400 hover:text-slate-700 underline decoration-dotted">
+          Modo produtor
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-medium shadow-lg">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-400"></i>
+    <span id="toast-msg">Copiado!</span>
+  </div>
+
+  <script>
+    (function () {
+      const state = {
+        p1Total: 1000,
+        p1Entry: 500,
+        p2Unit: 500,
+        pixKey: '',
+        selectedPersonas: new Set(),
+        whatsappPhone: '5519981819846'
+      };
+
+      const personaLabels = {
+        donos: 'Donos de Bares e Restaurantes',
+        garcons: 'Garçons e Equipe de Salão',
+        clientes: 'Cliente Final (Consumidor)'
+      };
+
+      const els = {
+        studioPanel: document.getElementById('studio-panel'),
+        btnOpenStudio: document.getElementById('btn-open-studio'),
+        btnCloseStudio: document.getElementById('btn-close-studio'),
+        btnPrint: document.getElementById('btn-print'),
+        inputP1Total: document.getElementById('input-p1-total'),
+        inputP1Entry: document.getElementById('input-p1-entry'),
+        inputP2Unit: document.getElementById('input-p2-unit'),
+        inputPixKey: document.getElementById('input-pix-key'),
+        displayP1Badge: document.getElementById('display-p1-badge'),
+        displayP2UnitBadge: document.getElementById('display-p2-unit-badge'),
+        summaryP1Price: document.getElementById('summary-p1-price'),
+        calcP1Total: document.getElementById('calc-p1-total'),
+        calcP2Row: document.getElementById('calc-p2-row'),
+        calcP2Label: document.getElementById('calc-p2-label'),
+        calcP2Total: document.getElementById('calc-p2-total'),
+        calcGrandTotal: document.getElementById('calc-grand-total'),
+        calcTodayPix: document.getElementById('calc-today-pix'),
+        calcDeliveryPix: document.getElementById('calc-delivery-pix'),
+        calcP2Terms: document.getElementById('calc-p2-terms'),
+        calcP2Installments: document.getElementById('calc-p2-installments'),
+        pixBox: document.getElementById('pix-box'),
+        pixKeyDisplay: document.getElementById('pix-key-display'),
+        btnCopyPix: document.getElementById('btn-copy-pix'),
+        btnToggleAllP2: document.getElementById('btn-toggle-all-p2'),
+        btnWhatsapp: document.getElementById('btn-whatsapp'),
+        btnCopySummary: document.getElementById('btn-copy-summary'),
+        clientNote: document.getElementById('client-note'),
+        toast: document.getElementById('toast'),
+        toastMsg: document.getElementById('toast-msg')
+      };
+
+      const checkboxes = Array.from(document.querySelectorAll('.p2-checkbox'));
+      const personaCards = Array.from(document.querySelectorAll('.persona-card'));
+
+      function formatBRL(value) {
+        const num = Number(value) || 0;
+        return 'R$ ' + num.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+      }
+
+      function showToast(message) {
+        els.toastMsg.textContent = message;
+        els.toast.classList.remove('hidden');
+        els.toast.classList.add('flex');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          els.toast.classList.add('hidden');
+          els.toast.classList.remove('flex');
+        }, 2600);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (e) {
+          showToast('Não foi possível copiar automaticamente.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function buildSummaryText() {
+        const p1Balance = Math.max(0, state.p1Total - state.p1Entry);
+        const p2Count = state.selectedPersonas.size;
+        const p2Total = p2Count * state.p2Unit;
+        const grandTotal = state.p1Total + p2Total;
+        const note = els.clientNote.value.trim();
+
+        const lines = [
+          'Oi Felipe! Acabei de revisar a proposta do Going Dutch e quero fechar:',
+          '',
+          `- Fase 1 (Trilha Sonora Original): ${formatBRL(state.p1Total)} (Entrada hoje: ${formatBRL(state.p1Entry)} + Entrega terça 15/12: ${formatBRL(p1Balance)})`
+        ];
+
+        if (p2Count > 0) {
+          const names = Array.from(state.selectedPersonas).map(k => personaLabels[k]).join(', ');
+          lines.push(`- Fase 2 (Pré-reserva de ${p2Count} ${p2Count === 1 ? 'frente' : 'frentes'}: ${names}): ${formatBRL(p2Total)} (parcelado até 31/01/2027)`);
+        }
+
+        lines.push(`- Total selecionado: ${formatBRL(grandTotal)}`);
+        lines.push(`- Pix de entrada hoje: ${formatBRL(state.p1Entry)}`);
+
+        if (note) {
+          lines.push('');
+          lines.push(`Obs: ${note}`);
+        } else {
+          lines.push('');
+          lines.push('Pode confirmar a chave Pix para eu fazer a entrada e começarmos hoje.');
+        }
+
+        return lines.join('\n');
+      }
+
+      function render() {
+        const p1Entry = Math.min(state.p1Entry, state.p1Total);
+        const p1Balance = Math.max(0, state.p1Total - p1Entry);
+        const p2Count = state.selectedPersonas.size;
+        const p2Total = p2Count * state.p2Unit;
+        const grandTotal = state.p1Total + p2Total;
+
+        els.displayP1Badge.textContent = formatBRL(state.p1Total);
+        els.displayP2UnitBadge.textContent = formatBRL(state.p2Unit) + ' / frente';
+        els.summaryP1Price.textContent = formatBRL(state.p1Total);
+        els.calcP1Total.textContent = formatBRL(state.p1Total);
+
+        document.querySelectorAll('.js-p1-entry').forEach(el => {
+          el.textContent = formatBRL(p1Entry);
+        });
+        document.querySelectorAll('.js-p1-balance').forEach(el => {
+          el.textContent = formatBRL(p1Balance);
+        });
+
+        if (p2Count > 0) {
+          els.calcP2Row.classList.remove('hidden');
+          els.calcP2Label.textContent = `Fase 2 (${p2Count} ${p2Count === 1 ? 'frente' : 'frentes'} · ${p2Count * 10} peças)`;
+          els.calcP2Total.textContent = formatBRL(p2Total);
+          els.calcP2Terms.classList.remove('hidden');
+          els.calcP2Installments.textContent = formatBRL(p2Total);
+        } else {
+          els.calcP2Row.classList.add('hidden');
+          els.calcP2Terms.classList.add('hidden');
+        }
+
+        els.calcGrandTotal.textContent = formatBRL(grandTotal);
+        els.calcTodayPix.textContent = formatBRL(p1Entry);
+        els.calcDeliveryPix.textContent = formatBRL(p1Balance);
+
+        // Sync checkboxes and cards
+        checkboxes.forEach(cb => {
+          cb.checked = state.selectedPersonas.has(cb.value);
+        });
+
+        personaCards.forEach(card => {
+          const key = card.getAttribute('data-persona');
+          const active = state.selectedPersonas.has(key);
+          const badge = card.querySelector('.persona-check');
+          if (active) {
+            card.classList.add('border-teal-600', 'ring-2', 'ring-teal-500/20', 'bg-teal-50/30');
+            badge.textContent = 'Selecionada';
+            badge.className = 'persona-check inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-teal-700 text-white';
+          } else {
+            card.classList.remove('border-teal-600', 'ring-2', 'ring-teal-500/20', 'bg-teal-50/30');
+            badge.textContent = 'Opcional';
+            badge.className = 'persona-check inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600';
+          }
+        });
+
+        els.btnToggleAllP2.textContent = p2Count === 3 ? 'Limpar seleção' : 'Selecionar as 3';
+
+        // Pix key display
+        if (state.pixKey.trim()) {
+          els.pixBox.classList.remove('hidden');
+          els.pixKeyDisplay.textContent = state.pixKey.trim();
+        } else {
+          els.pixBox.classList.add('hidden');
+        }
+
+        // Update WhatsApp href
+        const msg = encodeURIComponent(buildSummaryText());
+        els.btnWhatsapp.href = `https://wa.me/${state.whatsappPhone}?text=${msg}`;
+      }
+
+      function togglePersona(key) {
+        if (state.selectedPersonas.has(key)) {
+          state.selectedPersonas.delete(key);
+        } else {
+          state.selectedPersonas.add(key);
+        }
+        render();
+      }
+
+      // Event Listeners
+      personaCards.forEach(card => {
+        card.addEventListener('click', () => {
+          togglePersona(card.getAttribute('data-persona'));
+        });
+      });
+
+      checkboxes.forEach(cb => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) state.selectedPersonas.add(cb.value);
+          else state.selectedPersonas.delete(cb.value);
+          render();
+        });
+      });
+
+      els.btnToggleAllP2.addEventListener('click', () => {
+        if (state.selectedPersonas.size === 3) {
+          state.selectedPersonas.clear();
+        } else {
+          state.selectedPersonas.add('donos');
+          state.selectedPersonas.add('garcons');
+          state.selectedPersonas.add('clientes');
+        }
+        render();
+      });
+
+      els.clientNote.addEventListener('input', render);
+
+      els.btnCopySummary.addEventListener('click', () => {
+        copyText(buildSummaryText(), 'Resumo do aceite copiado!');
+      });
+
+      els.btnCopyPix.addEventListener('click', () => {
+        if (state.pixKey.trim()) {
+          copyText(state.pixKey.trim(), 'Chave Pix copiada!');
+        }
+      });
+
+      els.btnPrint.addEventListener('click', () => {
+        window.print();
+      });
+
+      els.btnOpenStudio.addEventListener('click', () => {
+        els.studioPanel.classList.toggle('hidden');
+        if (!els.studioPanel.classList.contains('hidden')) {
+          els.studioPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
+      els.btnCloseStudio.addEventListener('click', () => {
+        els.studioPanel.classList.add('hidden');
+      });
+
+      els.inputP1Total.addEventListener('input', () => {
+        state.p1Total = Math.max(0, Number(els.inputP1Total.value) || 0);
+        render();
+      });
+
+      els.inputP1Entry.addEventListener('input', () => {
+        state.p1Entry = Math.max(0, Number(els.inputP1Entry.value) || 0);
+        render();
+      });
+
+      els.inputP2Unit.addEventListener('input', () => {
+        state.p2Unit = Math.max(0, Number(els.inputP2Unit.value) || 0);
+        render();
+      });
+
+      els.inputPixKey.addEventListener('input', () => {
+        state.pixKey = els.inputPixKey.value;
+        render();
+      });
+
+      // URL param check (?studio=1)
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('studio') === '1') {
+          els.studioPanel.classList.remove('hidden');
+        }
+      } catch (e) {}
+
+      // Audio Preview (preview.mp3) on Hover / Tap with Live Reactive Visualizer
+      const audioCard = document.getElementById('audio-preview-card');
+      const previewAudio = document.getElementById('preview-audio');
+      const audioBars = Array.from(document.querySelectorAll('.audio-bar'));
+      const audioStatusLabel = document.getElementById('audio-status-label');
+      const audioHint = document.getElementById('audio-hint');
+
+      let audioCtx = null;
+      let analyser = null;
+      let freqData = null;
+      let rafId = null;
+      let isLockedPlay = false;
+      let audioUnavailable = false;
+
+      function initAnalyser() {
+        if (analyser || !previewAudio) return;
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          audioCtx = new AudioContextClass();
+          const source = audioCtx.createMediaElementSource(previewAudio);
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 64;
+          source.connect(analyser);
+          analyser.connect(audioCtx.destination);
+          freqData = new Uint8Array(analyser.frequencyBinCount);
+        } catch (e) {
+          analyser = null;
+        }
+      }
+
+      function stopVisualizerLoop() {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        audioBars.forEach(bar => {
+          bar.style.transform = '';
+          bar.classList.add('wave-bar');
+        });
+      }
+
+      function startVisualizerLoop() {
+        if (!analyser || !freqData) return;
+        stopVisualizerLoop();
+        audioBars.forEach(bar => bar.classList.remove('wave-bar'));
+
+        function tick() {
+          if (previewAudio.paused || previewAudio.ended) {
+            stopVisualizerLoop();
+            return;
+          }
+          analyser.getByteFrequencyData(freqData);
+          const step = Math.max(1, Math.floor(freqData.length / audioBars.length));
+          audioBars.forEach((bar, i) => {
+            const val = freqData[Math.min(freqData.length - 1, i * step + 1)] || 0;
+            const scale = 0.28 + (val / 255) * 1.15;
+            bar.style.transform = `scaleY(${scale.toFixed(2)})`;
+          });
+          rafId = requestAnimationFrame(tick);
+        }
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function setAudioUI(playing, hintText) {
+        if (audioStatusLabel) {
+          audioStatusLabel.textContent = playing ? 'Tocando' : 'Prévia';
+        }
+        if (audioHint && hintText) {
+          audioHint.textContent = hintText;
+        }
+        if (audioCard) {
+          audioCard.classList.toggle('border-teal-400', playing);
+          audioCard.classList.toggle('ring-2', playing);
+          audioCard.classList.toggle('ring-teal-500/30', playing);
+        }
+      }
+
+      function playPreview(fromClick) {
+        if (!previewAudio) return;
+        if (audioUnavailable) {
+          setAudioUI(false, 'Suba preview.mp3 na raiz do repositório para ativar');
+          return;
+        }
+        initAnalyser();
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        const playPromise = previewAudio.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise.then(() => {
+            if (fromClick) isLockedPlay = true;
+            setAudioUI(true, isLockedPlay ? 'Tocando prévia · Clique para pausar' : 'Tocando prévia...');
+            startVisualizerLoop();
+          }).catch(() => {
+            setAudioUI(false, 'Clique ou toque no card para liberar o áudio');
+          });
+        }
+      }
+
+      function pausePreview() {
+        if (!previewAudio) return;
+        previewAudio.pause();
+        stopVisualizerLoop();
+        setAudioUI(false, 'Passe o mouse ou toque para ouvir a prévia');
+      }
+
+      if (audioCard && previewAudio) {
+        previewAudio.addEventListener('error', () => {
+          audioUnavailable = true;
+          stopVisualizerLoop();
+          setAudioUI(false, 'Arquivo preview.mp3 aguardando upload na raiz');
+        });
+
+        previewAudio.addEventListener('ended', () => {
+          isLockedPlay = false;
+          stopVisualizerLoop();
+          setAudioUI(false, 'Passe o mouse ou toque para ouvir novamente');
+        });
+
+        audioCard.addEventListener('mouseenter', () => {
+          if (!isLockedPlay && previewAudio.paused) {
+            playPreview(false);
+          }
+        });
+
+        audioCard.addEventListener('mouseleave', () => {
+          if (!isLockedPlay && !previewAudio.paused) {
+            pausePreview();
+          }
+        });
+
+        audioCard.addEventListener('click', () => {
+          if (previewAudio.paused) {
+            playPreview(true);
+          } else {
+            isLockedPlay = false;
+            pausePreview();
+          }
+        });
+
+        audioCard.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            audioCard.click();
+          }
+        });
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>
