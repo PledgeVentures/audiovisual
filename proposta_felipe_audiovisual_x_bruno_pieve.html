@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proposta de Produção Musical | Felipe Audiovisual x Bruno Pieve</title>
+  <meta name="description" content="Produção musical inteligente para tirar suas composições da gaveta com acabamento profissional e orçamento enxuto." />
+  <meta name="theme-color" content="#0F172A" />
+  <link rel="canonical" href="https://pledgeventures.github.io/audiovisual/proposta_brunopieve" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Felipe Audiovisual" />
+  <meta property="og:url" content="https://pledgeventures.github.io/audiovisual/proposta_brunopieve" />
+  <meta property="og:title" content="Proposta de Produção Musical | Felipe Audiovisual x Bruno Pieve" />
+  <meta property="og:description" content="Transforme suas composições em faixas prontas para apresentar ou lançar, com projeto aberto para evoluir." />
+  <meta property="og:image" content="https://pledgeventures.github.io/audiovisual/preview-brunopieve.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Proposta de Produção Musical Felipe Audiovisual x Bruno Pieve" />
+
+  <!-- Twitter / X Preview -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Proposta de Produção Musical | Felipe Audiovisual x Bruno Pieve" />
+  <meta name="twitter:description" content="Transforme suas composições em faixas prontas para apresentar ou lançar, com projeto aberto para evoluir." />
+  <meta name="twitter:image" content="https://pledgeventures.github.io/audiovisual/preview-brunopieve.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            ink: '#111827',
+            muted: '#6B7280',
+            surface: '#F9FAFB',
+            accent: '#0F766E',
+            accentDark: '#115E59',
+            accentSoft: '#F0FDFA',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #F8FAFC;
+      color: #111827;
+      -webkit-font-smoothing: antialiased;
+    }
+    .glass-card {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.03);
+    }
+    .wave-bar {
+      animation: wavePulse 2.4s ease-in-out infinite;
+      transform-origin: center;
+    }
+    @keyframes wavePulse {
+      0%, 100% { transform: scaleY(0.45); opacity: 0.65; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF; }
+      .glass-card { box-shadow: none; border-color: #D1D5DB; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-900">
+
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200/80 no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-xs tracking-tight shrink-0">
+          FA
+        </div>
+        <div class="truncate">
+          <span class="font-semibold text-sm text-slate-900">Felipe Audiovisual</span>
+          <span class="text-slate-400 mx-1.5">x</span>
+          <span class="font-medium text-sm text-teal-700">Bruno Pieve</span>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-5 text-xs font-medium text-slate-600">
+        <a href="#metodo" class="hover:text-slate-900 transition-colors">O Método</a>
+        <a href="#entregas" class="hover:text-slate-900 transition-colors">O que entra</a>
+        <a href="#pacotes" class="hover:text-slate-900 transition-colors">Pacotes</a>
+        <a href="#fechamento" class="hover:text-slate-900 transition-colors">Fechamento</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-print" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 transition-colors">
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Salvar PDF</span>
+        </button>
+        <a href="#fechamento" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-medium hover:bg-slate-800 transition-colors">
+          Escolher pacote
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+
+    <!-- Studio Config Banner (only visible in Studio Mode) -->
+    <section id="studio-panel" class="hidden glass-card rounded-2xl p-5 border-teal-300 bg-teal-50/50 no-print">
+      <div class="flex items-center justify-between gap-4 mb-4">
+        <div class="flex items-center gap-2">
+          <i data-lucide="sliders" class="w-4 h-4 text-teal-700"></i>
+          <h2 class="text-sm font-semibold text-teal-950">Modo Produtor (Ajuste rápido de valores e entrada)</h2>
+        </div>
+        <button id="btn-close-studio" type="button" class="text-xs font-medium text-teal-800 hover:underline">Fechar editor</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+        <label class="block">
+          <span class="text-slate-600 font-medium block mb-1">1 Faixa (R$/faixa)</span>
+          <input id="input-t1" type="number" min="0" step="50" value="1250" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600" />
+        </label>
+        <label class="block">
+          <span class="text-slate-600 font-medium block mb-1">3 Faixas (R$/faixa)</span>
+          <input id="input-t3" type="number" min="0" step="50" value="1000" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600" />
+        </label>
+        <label class="block">
+          <span class="text-slate-600 font-medium block mb-1">5 Faixas (R$/faixa)</span>
+          <input id="input-t5" type="number" min="0" step="50" value="850" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600" />
+        </label>
+        <label class="block">
+          <span class="text-slate-600 font-medium block mb-1">6 Faixas (R$/faixa)</span>
+          <input id="input-t6" type="number" min="0" step="50" value="750" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600" />
+        </label>
+        <label class="block">
+          <span class="text-slate-600 font-medium block mb-1">Entrada (%) / Pix</span>
+          <div class="flex gap-1.5">
+            <input id="input-entry-pct" type="number" min="10" max="100" step="5" value="50" class="w-20 rounded-lg border border-slate-300 bg-white px-2 py-2 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600" />
+            <input id="input-pix-key" type="text" value="pledgepix@outlook.com" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <!-- Hero -->
+    <section class="glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+        <div class="space-y-4 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-teal-600"></span>
+            Proposta de Produção Musical · 11/12/2026
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 leading-tight">
+            Tire suas composições da gaveta com acabamento pronto para abrir portas
+          </h1>
+
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Preparada para <strong class="text-slate-900">Bruno Pieve</strong>. Em vez de travar o projeto com altos custos de estúdio, músicos avulsos e diárias longas logo de cara, vamos produzir suas faixas em formato ágil e profissional no Logic Pro, com projeto aberto para evoluir quando a música começar a girar.
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-1 text-xs text-slate-600">
+            <div class="inline-flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-lg">
+              <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-slate-500"></i>
+              Produção: <strong class="text-slate-900">Logic Pro + Violão + Arranjo IA</strong>
+            </div>
+            <div class="inline-flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-lg">
+              <i data-lucide="layers" class="w-3.5 h-3.5 text-slate-500"></i>
+              Projeto aberto: <strong class="text-slate-900">Pronto para upgrade futuro</strong>
+            </div>
+            <div class="inline-flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-lg">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-slate-500"></i>
+              Condição: <strong class="text-slate-900">Tabela de Amigo</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Audio Preview Card (Hover / Tap to play preview-brunopieve.mp3) -->
+        <div id="audio-preview-card" role="button" tabindex="0" aria-label="Ouvir prévia de produção musical" class="lg:w-72 shrink-0 rounded-2xl bg-slate-900 border border-slate-800 hover:border-teal-400/70 text-white p-5 flex flex-col justify-between gap-4 cursor-pointer transition-all select-none group">
+          <audio id="preview-audio" src="preview-brunopieve.mp3" preload="metadata"></audio>
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Audição · Referência</span>
+            <span id="audio-status-badge" class="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-teal-500/20 text-teal-300 font-medium">
+              <i data-lucide="volume-2" class="w-3 h-3"></i>
+              <span id="audio-status-label">Prévia</span>
+            </span>
+          </div>
+          <div id="audio-visualizer" class="flex items-center justify-center gap-1.5 h-16" aria-hidden="true">
+            <div class="audio-bar w-1.5 h-7 rounded-full bg-teal-400 wave-bar transition-transform duration-75" style="animation-delay: 0.0s"></div>
+            <div class="audio-bar w-1.5 h-12 rounded-full bg-teal-300 wave-bar transition-transform duration-75" style="animation-delay: 0.2s"></div>
+            <div class="audio-bar w-1.5 h-16 rounded-full bg-teal-400 wave-bar transition-transform duration-75" style="animation-delay: 0.4s"></div>
+            <div class="audio-bar w-1.5 h-10 rounded-full bg-teal-200 wave-bar transition-transform duration-75" style="animation-delay: 0.6s"></div>
+            <div class="audio-bar w-1.5 h-14 rounded-full bg-teal-400 wave-bar transition-transform duration-75" style="animation-delay: 0.8s"></div>
+            <div class="audio-bar w-1.5 h-8 rounded-full bg-teal-300 wave-bar transition-transform duration-75" style="animation-delay: 1.0s"></div>
+            <div class="audio-bar w-1.5 h-15 rounded-full bg-teal-400 wave-bar transition-transform duration-75" style="animation-delay: 1.2s"></div>
+            <div class="audio-bar w-1.5 h-11 rounded-full bg-teal-200 wave-bar transition-transform duration-75" style="animation-delay: 1.4s"></div>
+            <div class="audio-bar w-1.5 h-6 rounded-full bg-teal-400 wave-bar transition-transform duration-75" style="animation-delay: 1.6s"></div>
+          </div>
+          <div class="space-y-1.5">
+            <p class="text-xs font-semibold text-white">Padrão de acabamento e mixagem</p>
+            <p class="text-[11px] text-slate-400 leading-relaxed">
+              Ouça uma referência real do nível de arranjo, textura e finalização que entregamos com projeto aberto para evoluir depois.
+            </p>
+            <p id="audio-hint" class="text-[10px] font-medium text-teal-300/90 pt-1">
+              Passe o mouse ou toque para ouvir a prévia
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What's Included Per Track -->
+    <section id="entregas" class="space-y-4">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Escopo por Música</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">O que está incluído em cada faixa</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="glass-card rounded-2xl p-5 space-y-2.5">
+          <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center">
+            <i data-lucide="music-2" class="w-4 h-4"></i>
+          </div>
+          <h3 class="font-semibold text-sm text-slate-900">Arranjo e Produção Completa</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            A partir da sua guia (voz e violão no WhatsApp), montamos o arranjo no Logic Pro combinando violão, bateria sampleada, instrumentos virtuais e ferramentas de IA para preenchimento musical de alto nível.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 space-y-2.5">
+          <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center">
+            <i data-lucide="disc-3" class="w-4 h-4"></i>
+          </div>
+          <h3 class="font-semibold text-sm text-slate-900">Mixagem, Master e 2 Revisões</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Acabamento profissional com mixagem e masterização entregues em WAV (alta qualidade) e MP3, incluindo até 2 rodadas de ajustes por faixa para deixar exatamente no clima que você imaginou.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 space-y-2.5">
+          <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center">
+            <i data-lucide="folder-open" class="w-4 h-4"></i>
+          </div>
+          <h3 class="font-semibold text-sm text-slate-900">Projeto Aberto e Flexibilidade Vocal</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Mantemos o projeto organizado para você gravar sua voz, testar outro intérprete parceiro ou fazer upgrade para instrumentos ao vivo no futuro, sem precisar começar do zero.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="metodo" class="glass-card rounded-2xl p-6 sm:p-7 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Passo a Passo Simples</span>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">Como vamos trabalhar juntos</h2>
+        </div>
+        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-teal-800 bg-teal-50 px-3 py-1 rounded-full self-start sm:self-auto">
+          <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+          100% remoto via WhatsApp
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="rounded-xl border border-teal-200 bg-teal-50/40 p-4 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-teal-800">Etapa 1</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-teal-700 text-white">Guias</span>
+          </div>
+          <p class="text-sm font-semibold text-slate-900">Envio das Composições</p>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Você manda as guias gravadas no celular (voz/violão), letra e 1 ou 2 músicas de referência de estilo para alinharmos a direção sonora.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-4 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700">Etapa 2</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-200 text-slate-700">Prévia</span>
+          </div>
+          <p class="text-sm font-semibold text-slate-900">Arranjo e Validação</p>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Montamos o arranjo da primeira faixa para cravar a estética e a sonoridade do repertório. Você ouve, aprova e pede os ajustes finos.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-4 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700">Etapa 3</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-900 text-white">Entrega</span>
+          </div>
+          <p class="text-sm font-semibold text-slate-900">Master Final e Arquivos</p>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Entregamos as faixas finalizadas em WAV e MP3 (mais versão playback/instrumental se quiser testar vocais) com projeto guardado para evoluir.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Tiers -->
+    <section id="pacotes" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Escada de Valores · Quanto mais faixas, menor o custo unitário</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Escolha o tamanho da sua ninhada</h2>
+        </div>
+        <span class="text-xs text-slate-500">Clique no pacote para simular abaixo</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Tier 1 -->
+        <button type="button" data-tier="1" class="tier-card text-left glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 transition-all hover:border-teal-400 focus:outline-none">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-700">1 Música</span>
+              <span class="tier-badge text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Piloto</span>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">Single Teste</p>
+              <p class="text-xs text-slate-500 mt-0.5">Para validar a primeira composição</p>
+            </div>
+            <div class="pt-1">
+              <div class="flex items-baseline gap-1">
+                <span class="js-t1-unit text-2xl font-bold text-slate-900">R$ 1.250</span>
+                <span class="text-xs text-slate-500">/faixa</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Total: <strong class="js-t1-total text-slate-700">R$ 1.250</strong></p>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-[11px] text-slate-600 space-y-1">
+            <p>Prazo estimado: 5 dias úteis</p>
+            <p class="text-slate-400">Valor padrão unitário</p>
+          </div>
+        </button>
+
+        <!-- Tier 3 -->
+        <button type="button" data-tier="3" class="tier-card text-left glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 transition-all hover:border-teal-400 focus:outline-none">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-700">3 Músicas</span>
+              <span class="tier-badge text-[10px] font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700">Vitrine</span>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">Pack Demo</p>
+              <p class="text-xs text-slate-500 mt-0.5">Repertório coeso para apresentar</p>
+            </div>
+            <div class="pt-1">
+              <div class="flex items-baseline gap-1">
+                <span class="js-t3-unit text-2xl font-bold text-slate-900">R$ 1.000</span>
+                <span class="text-xs text-slate-500">/faixa</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Total: <strong class="js-t3-total text-slate-700">R$ 3.000</strong></p>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-[11px] text-slate-600 space-y-1">
+            <p>Prazo estimado: 10 a 12 dias</p>
+            <p class="js-t3-save font-medium text-teal-700">Economia de R$ 750</p>
+          </div>
+        </button>
+
+        <!-- Tier 5 -->
+        <button type="button" data-tier="5" class="tier-card text-left glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 transition-all hover:border-teal-400 focus:outline-none">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-700">5 Músicas</span>
+              <span class="tier-badge text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">EP Compacto</span>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">EP 5 Faixas</p>
+              <p class="text-xs text-slate-500 mt-0.5">Mesma estética sonora em bloco</p>
+            </div>
+            <div class="pt-1">
+              <div class="flex items-baseline gap-1">
+                <span class="js-t5-unit text-2xl font-bold text-slate-900">R$ 850</span>
+                <span class="text-xs text-slate-500">/faixa</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Total: <strong class="js-t5-total text-slate-700">R$ 4.250</strong></p>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-[11px] text-slate-600 space-y-1">
+            <p>Entregas graduais em 2 a 3 sem.</p>
+            <p class="js-t5-save font-medium text-teal-700">Economia de R$ 2.000</p>
+          </div>
+        </button>
+
+        <!-- Tier 6 -->
+        <button type="button" data-tier="6" class="tier-card text-left glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 transition-all hover:border-teal-400 focus:outline-none relative">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-teal-800">6 Músicas</span>
+              <span class="tier-badge text-[10px] font-semibold px-2 py-0.5 rounded-full bg-teal-700 text-white">Melhor valor</span>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">EP Completo</p>
+              <p class="text-xs text-slate-500 mt-0.5">Menor valor por música do projeto</p>
+            </div>
+            <div class="pt-1">
+              <div class="flex items-baseline gap-1">
+                <span class="js-t6-unit text-2xl font-bold text-slate-900">R$ 750</span>
+                <span class="text-xs text-slate-500">/faixa</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Total: <strong class="js-t6-total text-slate-700">R$ 4.500</strong></p>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-[11px] text-slate-600 space-y-1">
+            <p>Entregas graduais em 3 semanas</p>
+            <p class="js-t6-save font-medium text-teal-700">Economia de R$ 3.000</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Interactive Checkout / Summary & Acceptance -->
+    <section id="fechamento" class="glass-card rounded-3xl p-6 sm:p-8 border-slate-300">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Left: Details & Note -->
+        <div class="lg:col-span-7 space-y-5">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Resumo e Fechamento</span>
+            <h2 class="text-xl font-bold text-slate-900 mt-0.5">Confirme seu pacote para começarmos</h2>
+            <p class="text-xs text-slate-600 mt-1">
+              Nos pacotes de 3, 5 ou 6 músicas, você aprova a estética na primeira faixa antes de produzirmos o restante em bloco, garantindo unidade sonora.
+            </p>
+          </div>
+
+          <div class="rounded-xl border-2 border-teal-600 bg-teal-50/40 p-4 space-y-2">
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <p id="selected-tier-title" class="text-sm font-semibold text-slate-900">Pack Demo (3 Músicas)</p>
+                <p id="selected-tier-meta" class="text-xs text-slate-600">R$ 650 por faixa · Entrega estimada em 10 a 12 dias</p>
+              </div>
+              <span id="selected-tier-total" class="text-base font-bold text-slate-900 shrink-0">R$ 1.950</span>
+            </div>
+            <div id="selected-tier-savings-bar" class="text-xs font-medium text-teal-800 flex items-center gap-1.5 pt-1 border-t border-teal-200/70">
+              <i data-lucide="badge-percent" class="w-3.5 h-3.5 text-teal-700"></i>
+              <span id="selected-tier-savings-text">Você economiza R$ 300 em relação ao valor avulso</span>
+            </div>
+          </div>
+
+          <!-- Quick Switcher Pills -->
+          <div class="space-y-2">
+            <span class="block text-xs font-medium text-slate-700">Trocar quantidade de faixas:</span>
+            <div class="grid grid-cols-4 gap-2">
+              <button type="button" data-tier-btn="1" class="tier-pill py-2 px-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors">1 faixa</button>
+              <button type="button" data-tier-btn="3" class="tier-pill py-2 px-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors">3 faixas</button>
+              <button type="button" data-tier-btn="5" class="tier-pill py-2 px-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors">5 faixas</button>
+              <button type="button" data-tier-btn="6" class="tier-pill py-2 px-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors">6 faixas</button>
+            </div>
+          </div>
+
+          <!-- Optional Note -->
+          <div>
+            <label for="client-note" class="block text-xs font-medium text-slate-700 mb-1.5">Estilo ou observação rápida (opcional)</label>
+            <input id="client-note" type="text" placeholder="Ex: Quero começar com 3 composições de MPB/Pop, já vou mandar as guias" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+        </div>
+
+        <!-- Right: Financial Breakdown & CTA -->
+        <div class="lg:col-span-5 rounded-2xl bg-slate-900 text-white p-6 flex flex-col justify-between gap-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Resumo Financeiro</span>
+              <span id="calc-unit-badge" class="text-xs text-teal-400 font-medium">R$ 650 / faixa</span>
+            </div>
+
+            <div class="space-y-2 text-sm">
+              <div class="flex items-center justify-between">
+                <span id="calc-desc" class="text-slate-300">Produção de 3 faixas completas</span>
+                <span id="calc-total-top" class="font-semibold">R$ 1.950</span>
+              </div>
+              <div id="calc-savings-row" class="flex items-center justify-between text-xs text-teal-300">
+                <span>Desconto do pacote</span>
+                <span id="calc-savings-val">- R$ 300</span>
+              </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-slate-400">Total do pacote</span>
+                <span id="calc-grand-total" class="text-2xl font-bold text-white">R$ 1.950</span>
+              </div>
+              <div class="rounded-xl bg-teal-500/15 border border-teal-500/30 p-3 space-y-1">
+                <div class="flex items-center justify-between text-xs">
+                  <span id="calc-entry-label" class="text-teal-200 font-medium">Entrada via Pix (50%) para iniciar</span>
+                  <span id="calc-entry-val" class="text-sm font-bold text-teal-300">R$ 975</span>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-slate-300">
+                  <span>Saldo na entrega das faixas</span>
+                  <span id="calc-balance-val" class="font-medium">R$ 975</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="pix-box" class="rounded-xl bg-slate-800/90 border border-slate-700 p-3 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <span class="text-[10px] uppercase tracking-wider text-slate-400 block">Chave Pix</span>
+                <span id="pix-key-display" class="text-xs font-mono text-white truncate block">pledgepix@outlook.com</span>
+              </div>
+              <button id="btn-copy-pix" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-medium text-white shrink-0 transition-colors">
+                Copiar
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 no-print">
+            <a id="btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold text-sm transition-colors">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              Fechar pacote no WhatsApp
+            </a>
+            <button id="btn-copy-summary" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs transition-colors">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              Copiar resumo do aceite
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 pb-6 text-xs text-slate-500">
+      <p>Felipe Audiovisual · Campinas/SP · +55 (19) 98181-9846</p>
+      <div class="flex items-center gap-4 no-print">
+        <span>Proposta válida para início em Dezembro/2026</span>
+        <button id="btn-open-studio" type="button" class="text-slate-400 hover:text-slate-700 underline decoration-dotted">
+          Modo produtor
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-medium shadow-lg">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-400"></i>
+    <span id="toast-msg">Copiado!</span>
+  </div>
+
+  <script>
+    (function () {
+      const state = {
+        selectedTier: 3,
+        entryPct: 50,
+        pixKey: 'pledgepix@outlook.com',
+        whatsappPhone: '5519981819846',
+        tiers: {
+          1: { count: 1, name: 'Single Teste (1 Música)', unit: 1250, eta: '5 dias úteis' },
+          3: { count: 3, name: 'Pack Demo (3 Músicas)', unit: 1000, eta: '10 a 12 dias' },
+          5: { count: 5, name: 'EP Compacto (5 Músicas)', unit: 850, eta: '2 a 3 semanas (entregas graduais)' },
+          6: { count: 6, name: 'EP Completo (6 Músicas)', unit: 750, eta: '3 semanas (entregas graduais)' }
+        }
+      };
+
+      const els = {
+        studioPanel: document.getElementById('studio-panel'),
+        btnOpenStudio: document.getElementById('btn-open-studio'),
+        btnCloseStudio: document.getElementById('btn-close-studio'),
+        btnPrint: document.getElementById('btn-print'),
+        inputT1: document.getElementById('input-t1'),
+        inputT3: document.getElementById('input-t3'),
+        inputT5: document.getElementById('input-t5'),
+        inputT6: document.getElementById('input-t6'),
+        inputEntryPct: document.getElementById('input-entry-pct'),
+        inputPixKey: document.getElementById('input-pix-key'),
+        selectedTierTitle: document.getElementById('selected-tier-title'),
+        selectedTierMeta: document.getElementById('selected-tier-meta'),
+        selectedTierTotal: document.getElementById('selected-tier-total'),
+        selectedTierSavingsBar: document.getElementById('selected-tier-savings-bar'),
+        selectedTierSavingsText: document.getElementById('selected-tier-savings-text'),
+        calcUnitBadge: document.getElementById('calc-unit-badge'),
+        calcDesc: document.getElementById('calc-desc'),
+        calcTotalTop: document.getElementById('calc-total-top'),
+        calcSavingsRow: document.getElementById('calc-savings-row'),
+        calcSavingsVal: document.getElementById('calc-savings-val'),
+        calcGrandTotal: document.getElementById('calc-grand-total'),
+        calcEntryLabel: document.getElementById('calc-entry-label'),
+        calcEntryVal: document.getElementById('calc-entry-val'),
+        calcBalanceVal: document.getElementById('calc-balance-val'),
+        pixBox: document.getElementById('pix-box'),
+        pixKeyDisplay: document.getElementById('pix-key-display'),
+        btnCopyPix: document.getElementById('btn-copy-pix'),
+        btnWhatsapp: document.getElementById('btn-whatsapp'),
+        btnCopySummary: document.getElementById('btn-copy-summary'),
+        clientNote: document.getElementById('client-note'),
+        toast: document.getElementById('toast'),
+        toastMsg: document.getElementById('toast-msg')
+      };
+
+      const tierCards = Array.from(document.querySelectorAll('.tier-card'));
+      const tierPills = Array.from(document.querySelectorAll('.tier-pill'));
+
+      function formatBRL(value) {
+        const num = Math.round(Number(value) || 0);
+        return 'R$ ' + num.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+      }
+
+      function showToast(message) {
+        els.toastMsg.textContent = message;
+        els.toast.classList.remove('hidden');
+        els.toast.classList.add('flex');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          els.toast.classList.add('hidden');
+          els.toast.classList.remove('flex');
+        }, 2600);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (e) {
+          showToast('Não foi possível copiar automaticamente.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function getTierMetrics(key) {
+        const tier = state.tiers[key];
+        const total = tier.count * tier.unit;
+        const baseTotal = tier.count * state.tiers[1].unit;
+        const savings = Math.max(0, baseTotal - total);
+        const entry = Math.round(total * (state.entryPct / 100));
+        const balance = Math.max(0, total - entry);
+        return { tier, total, savings, entry, balance };
+      }
+
+      function buildSummaryText() {
+        const { tier, total, savings, entry, balance } = getTierMetrics(state.selectedTier);
+        const note = els.clientNote.value.trim();
+
+        const lines = [
+          'Fala Cabeça! Vi a proposta de produção musical e quero fechar:',
+          '',
+          `- Pacote: ${tier.name} (${formatBRL(tier.unit)}/faixa)`,
+          `- Total: ${formatBRL(total)}${savings > 0 ? ` (economia de ${formatBRL(savings)})` : ''}`,
+          `- Entrada via Pix (${state.entryPct}%): ${formatBRL(entry)}`,
+          `- Saldo na entrega: ${formatBRL(balance)}`
+        ];
+
+        if (note) {
+          lines.push('');
+          lines.push(`Obs: ${note}`);
+        } else {
+          lines.push('');
+          lines.push('Já vou separar as guias para te mandar e fazer o Pix de entrada.');
+        }
+
+        return lines.join('\n');
+      }
+
+      function render() {
+        // Update cards pricing displays
+        [1, 3, 5, 6].forEach(k => {
+          const m = getTierMetrics(k);
+          document.querySelectorAll(`.js-t${k}-unit`).forEach(el => el.textContent = formatBRL(m.tier.unit));
+          document.querySelectorAll(`.js-t${k}-total`).forEach(el => el.textContent = formatBRL(m.total));
+          document.querySelectorAll(`.js-t${k}-save`).forEach(el => {
+            el.textContent = m.savings > 0 ? `Economia de ${formatBRL(m.savings)}` : 'Valor padrão unitário';
+          });
+        });
+
+        const { tier, total, savings, entry, balance } = getTierMetrics(state.selectedTier);
+
+        els.selectedTierTitle.textContent = tier.name;
+        els.selectedTierMeta.textContent = `${formatBRL(tier.unit)} por faixa · Prazo estimado: ${tier.eta}`;
+        els.selectedTierTotal.textContent = formatBRL(total);
+
+        if (savings > 0) {
+          els.selectedTierSavingsBar.classList.remove('hidden');
+          els.selectedTierSavingsText.textContent = `Você economiza ${formatBRL(savings)} em relação ao valor avulso`;
+          els.calcSavingsRow.classList.remove('hidden');
+          els.calcSavingsVal.textContent = `- ${formatBRL(savings)}`;
+        } else {
+          els.selectedTierSavingsBar.classList.add('hidden');
+          els.calcSavingsRow.classList.add('hidden');
+        }
+
+        els.calcUnitBadge.textContent = `${formatBRL(tier.unit)} / faixa`;
+        els.calcDesc.textContent = `Produção de ${tier.count} ${tier.count === 1 ? 'faixa completa' : 'faixas completas'}`;
+        els.calcTotalTop.textContent = formatBRL(total);
+        els.calcGrandTotal.textContent = formatBRL(total);
+        els.calcEntryLabel.textContent = `Entrada via Pix (${state.entryPct}%) para iniciar`;
+        els.calcEntryVal.textContent = formatBRL(entry);
+        els.calcBalanceVal.textContent = formatBRL(balance);
+
+        // Highlight active card & pill
+        tierCards.forEach(card => {
+          const isSelected = Number(card.getAttribute('data-tier')) === state.selectedTier;
+          card.classList.toggle('border-teal-600', isSelected);
+          card.classList.toggle('ring-2', isSelected);
+          card.classList.toggle('ring-teal-500/25', isSelected);
+          card.classList.toggle('bg-teal-50/30', isSelected);
+        });
+
+        tierPills.forEach(pill => {
+          const isSelected = Number(pill.getAttribute('data-tier-btn')) === state.selectedTier;
+          if (isSelected) {
+            pill.className = 'tier-pill py-2 px-2 rounded-lg border-2 border-teal-700 bg-teal-700 text-xs font-semibold text-white transition-colors';
+          } else {
+            pill.className = 'tier-pill py-2 px-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors';
+          }
+        });
+
+        // Pix display
+        if (state.pixKey.trim()) {
+          els.pixBox.classList.remove('hidden');
+          els.pixKeyDisplay.textContent = state.pixKey.trim();
+        } else {
+          els.pixBox.classList.add('hidden');
+        }
+
+        // WhatsApp CTA
+        els.btnWhatsapp.href = `https://wa.me/${state.whatsappPhone}?text=${encodeURIComponent(buildSummaryText())}`;
+      }
+
+      // Event Listeners
+      tierCards.forEach(card => {
+        card.addEventListener('click', () => {
+          state.selectedTier = Number(card.getAttribute('data-tier'));
+          render();
+        });
+      });
+
+      tierPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          state.selectedTier = Number(pill.getAttribute('data-tier-btn'));
+          render();
+        });
+      });
+
+      els.clientNote.addEventListener('input', render);
+
+      els.btnCopySummary.addEventListener('click', () => {
+        copyText(buildSummaryText(), 'Resumo do aceite copiado!');
+      });
+
+      els.btnCopyPix.addEventListener('click', () => {
+        if (state.pixKey.trim()) {
+          copyText(state.pixKey.trim(), 'Chave Pix copiada!');
+        }
+      });
+
+      els.btnPrint.addEventListener('click', () => {
+        window.print();
+      });
+
+      els.btnOpenStudio.addEventListener('click', () => {
+        els.studioPanel.classList.toggle('hidden');
+        if (!els.studioPanel.classList.contains('hidden')) {
+          els.studioPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
+      els.btnCloseStudio.addEventListener('click', () => {
+        els.studioPanel.classList.add('hidden');
+      });
+
+      els.inputT1.addEventListener('input', () => { state.tiers[1].unit = Math.max(0, Number(els.inputT1.value) || 0); render(); });
+      els.inputT3.addEventListener('input', () => { state.tiers[3].unit = Math.max(0, Number(els.inputT3.value) || 0); render(); });
+      els.inputT5.addEventListener('input', () => { state.tiers[5].unit = Math.max(0, Number(els.inputT5.value) || 0); render(); });
+      els.inputT6.addEventListener('input', () => { state.tiers[6].unit = Math.max(0, Number(els.inputT6.value) || 0); render(); });
+      els.inputEntryPct.addEventListener('input', () => {
+        state.entryPct = Math.min(100, Math.max(10, Number(els.inputEntryPct.value) || 50));
+        render();
+      });
+      els.inputPixKey.addEventListener('input', () => { state.pixKey = els.inputPixKey.value; render(); });
+
+      // URL param check (?studio=1)
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('studio') === '1') {
+          els.studioPanel.classList.remove('hidden');
+        }
+      } catch (e) {}
+
+      // Audio Preview (preview-brunopieve.mp3) on Hover / Tap with Live Reactive Visualizer
+      const audioCard = document.getElementById('audio-preview-card');
+      const previewAudio = document.getElementById('preview-audio');
+      const audioBars = Array.from(document.querySelectorAll('.audio-bar'));
+      const audioStatusLabel = document.getElementById('audio-status-label');
+      const audioHint = document.getElementById('audio-hint');
+
+      let audioCtx = null;
+      let analyser = null;
+      let freqData = null;
+      let rafId = null;
+      let isLockedPlay = false;
+      let audioUnavailable = false;
+
+      function initAnalyser() {
+        if (analyser || !previewAudio) return;
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          audioCtx = new AudioContextClass();
+          const source = audioCtx.createMediaElementSource(previewAudio);
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 64;
+          source.connect(analyser);
+          analyser.connect(audioCtx.destination);
+          freqData = new Uint8Array(analyser.frequencyBinCount);
+        } catch (e) {
+          analyser = null;
+        }
+      }
+
+      function stopVisualizerLoop() {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        audioBars.forEach(bar => {
+          bar.style.transform = '';
+          bar.classList.add('wave-bar');
+        });
+      }
+
+      function startVisualizerLoop() {
+        if (!analyser || !freqData) return;
+        stopVisualizerLoop();
+        audioBars.forEach(bar => bar.classList.remove('wave-bar'));
+
+        function tick() {
+          if (previewAudio.paused || previewAudio.ended) {
+            stopVisualizerLoop();
+            return;
+          }
+          analyser.getByteFrequencyData(freqData);
+          const step = Math.max(1, Math.floor(freqData.length / audioBars.length));
+          audioBars.forEach((bar, i) => {
+            const val = freqData[Math.min(freqData.length - 1, i * step + 1)] || 0;
+            const scale = 0.28 + (val / 255) * 1.15;
+            bar.style.transform = `scaleY(${scale.toFixed(2)})`;
+          });
+          rafId = requestAnimationFrame(tick);
+        }
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function setAudioUI(playing, hintText) {
+        if (audioStatusLabel) {
+          audioStatusLabel.textContent = playing ? 'Tocando' : 'Prévia';
+        }
+        if (audioHint && hintText) {
+          audioHint.textContent = hintText;
+        }
+        if (audioCard) {
+          audioCard.classList.toggle('border-teal-400', playing);
+          audioCard.classList.toggle('ring-2', playing);
+          audioCard.classList.toggle('ring-teal-500/30', playing);
+        }
+      }
+
+      function playPreview(fromClick) {
+        if (!previewAudio) return;
+        if (audioUnavailable) {
+          setAudioUI(false, 'Suba preview-brunopieve.mp3 na raiz do repositório para ativar');
+          return;
+        }
+        initAnalyser();
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        const playPromise = previewAudio.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise.then(() => {
+            if (fromClick) isLockedPlay = true;
+            setAudioUI(true, isLockedPlay ? 'Tocando prévia · Clique para pausar' : 'Tocando prévia...');
+            startVisualizerLoop();
+          }).catch(() => {
+            setAudioUI(false, 'Clique ou toque no card para liberar o áudio');
+          });
+        }
+      }
+
+      function pausePreview() {
+        if (!previewAudio) return;
+        previewAudio.pause();
+        stopVisualizerLoop();
+        setAudioUI(false, 'Passe o mouse ou toque para ouvir a prévia');
+      }
+
+      if (audioCard && previewAudio) {
+        previewAudio.addEventListener('error', () => {
+          audioUnavailable = true;
+          stopVisualizerLoop();
+          setAudioUI(false, 'Arquivo preview-brunopieve.mp3 aguardando upload na raiz');
+        });
+
+        previewAudio.addEventListener('ended', () => {
+          isLockedPlay = false;
+          stopVisualizerLoop();
+          setAudioUI(false, 'Passe o mouse ou toque para ouvir novamente');
+        });
+
+        audioCard.addEventListener('mouseenter', () => {
+          if (!isLockedPlay && previewAudio.paused) {
+            playPreview(false);
+          }
+        });
+
+        audioCard.addEventListener('mouseleave', () => {
+          if (!isLockedPlay && !previewAudio.paused) {
+            pausePreview();
+          }
+        });
+
+        audioCard.addEventListener('click', () => {
+          if (previewAudio.paused) {
+            playPreview(true);
+          } else {
+            isLockedPlay = false;
+            pausePreview();
+          }
+        });
+
+        audioCard.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            audioCard.click();
+          }
+        });
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>
